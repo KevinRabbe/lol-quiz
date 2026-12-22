@@ -2,38 +2,20 @@ import { GAMEPLAY_CONFIG } from '../config/gameplay';
 import { abilitiesMinigame } from '../minigames/abilities';
 import { classicMinigame } from '../minigames/classic';
 import { itemsMinigame } from '../minigames/items';
+import { loreMinigame } from '../minigames/lore';
 import { splashMinigame } from '../minigames/splash';
 import { statisticsMinigame } from '../minigames/statistics';
+import { voiceMinigame } from '../minigames/voice';
 import type { MinigameDefinition, QuizCategoryId } from '../types/quiz';
 
 const BUILTIN_MINIGAMES: MinigameDefinition[] = [
   classicMinigame,
   abilitiesMinigame,
   splashMinigame,
-  {
-    id: 'voice',
-    name: 'Voice Lines',
-    shortDescription: 'Identify champions from in-game voice recordings.',
-    availability: 'blocked-dependency',
-    availabilityNote:
-      'Unresolved dependency: Data Dragon does not include voice audio. Scheduled for M03.',
-    supportsOpenAnswer: true,
-    supportsMultipleChoice: true,
-    dailyQuestionCount: GAMEPLAY_CONFIG.daily.additionalCategoryQuestionCount,
-  },
+  voiceMinigame,
   statisticsMinigame,
   itemsMinigame,
-  {
-    id: 'lore',
-    name: 'Lore',
-    shortDescription: 'Questions about champions and the League of Legends universe.',
-    availability: 'foundation',
-    availabilityNote:
-      'Scheduled for M03: champion biographies, regions, factions, and curated universe lore.',
-    supportsOpenAnswer: true,
-    supportsMultipleChoice: true,
-    dailyQuestionCount: GAMEPLAY_CONFIG.daily.additionalCategoryQuestionCount,
-  },
+  loreMinigame,
 ];
 
 export class MinigameRegistry {

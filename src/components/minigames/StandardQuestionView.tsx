@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react';
-import { AlertTriangle, ArrowRight, Flag, SkipForward } from 'lucide-react';
+import { useRef, useState, type FormEvent } from 'react';
+import { AlertTriangle, ArrowRight, Flag, Play, SkipForward, Volume2 } from 'lucide-react';
 import type { NormalizedChampion } from '../../types/dataset';
 import type { AnswerEvaluation, QuizQuestion } from '../../types/quiz';
 import { AnswerFeedbackBanner } from '../AnswerFeedbackBanner';
@@ -33,9 +33,13 @@ export function StandardQuestionView({
 }: StandardQuestionViewProps) {
   const [textAnswer, setTextAnswer] = useState('');
   const [imageFailed, setImageFailed] = useState(false);
+  const [audioFailed, setAudioFailed] = useState(false);
+  const [volume, setVolume] = useState(0.75);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const isAnswered = Boolean(answeredRecord || evaluation);
   const isSplash = question.category === 'splash';
+  const isVoice = question.category === 'voice';
 
   // Splash progressive zoom-out based on revealedHints (0 -> initialScale, 1 -> reduced, >=2 -> 1.0 full)
   const initialScale = Number(question.metadata?.initialScale ?? 2.4);
@@ -50,6 +54,10 @@ export function StandardQuestionView({
 
   const isChampionTarget =
     question.category === 'abilities' ||
+    question.category === 'voice' ||
+    (question.category === 'lore' &&
+      (question.metadata?.variant === 'champion-title' ||
+        question.metadata?.variant === 'champion-bio')) ||
     (question.category === 'splash' && question.metadata?.variant !== 'skin-from-splash');
 
   const handleOpenTextSubmit = (e: FormEvent) => {
@@ -78,7 +86,70 @@ export function StandardQuestionView({
         )}
       </div>
 
-      {question.mediaUrl && !imageFailed && (
+      {question.mediaUrl && isVoice && !audioFailed && (
+        <div
+          className="stat-box"
+          style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}
+        >
+          <audio
+            ref={audioRef}
+            src={question.mediaUrl}
+            preload="auto"
+            onError={() => setAudioFailed(true)}
+          />
+          <button
+            type="button"
+            className="btn btn-cyan"
+            onClick={() => {
+              if (!audioRef.current) return;
+              audioRef.current.volume = volume;
+              audioRef.current.currentTime = 0;
+              audioRef.current.play().catch(() => setAudioFailed(true));
+            }}
+          >
+            <Play size={15} />
+            Play / Replay Voice Line
+          </button>
+
+          <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
+            <Volume2 size={16} />
+            <span>Volume</span>
+            <input
+              type="range"
+              min={0}
+              max={1}
+              step={0.05}
+              value={volume}
+              aria-label="Voice line volume"
+              onChange={(e) => {
+                const v = Number(e.target.value);
+                setVolume(v);
+                if (audioRef.current) {
+                  audioRef.current.volume = v;
+                }
+              }}
+            />
+          </label>
+        </div>
+      )}
+
+      {isVoice && audioFailed && (
+        <div className="feedback-banner incorrect" role="alert">
+          <AlertTriangle size={20} />
+          <div style={{ flex: 1 }}>
+            <div style={{ fontWeight: 700 }}>Audio Playback Failed</div>
+            <div style={{ fontSize: '0.85rem' }}>
+              Voice recording could not be loaded or played. You can skip without penalty.
+            </div>
+          </div>
+          <button type="button" className="btn btn-cyan" onClick={onSkipAssetError}>
+            <SkipForward size={15} />
+            Skip (No Penalty)
+          </button>
+        </div>
+      )}
+
+      {question.mediaUrl && !isVoice && !imageFailed && (
         isSplash ? (
           <div className="splash-viewport">
             <img
