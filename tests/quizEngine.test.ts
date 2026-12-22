@@ -39,10 +39,12 @@ const SAMPLE_QUESTIONS: QuizQuestion[] = [
 ];
 
 describe('Minigame Registry & Shared Quiz Engine', () => {
-  it('registers all 7 approved categories and marks voice as blocked-dependency', () => {
+  it('registers all 7 approved categories and marks all 7 ready in M03', () => {
     const all = defaultMinigameRegistry.listAll();
     expect(all).toHaveLength(7);
-    expect(defaultMinigameRegistry.get('voice')?.availability).toBe('blocked-dependency');
+    expect(defaultMinigameRegistry.listPlayable()).toHaveLength(7);
+    expect(defaultMinigameRegistry.get('voice')?.availability).toBe('ready');
+    expect(defaultMinigameRegistry.get('lore')?.availability).toBe('ready');
     expect(defaultMinigameRegistry.get('classic')?.dailyQuestionCount).toBe(1);
     expect(defaultMinigameRegistry.get('abilities')?.dailyQuestionCount).toBe(3);
   });

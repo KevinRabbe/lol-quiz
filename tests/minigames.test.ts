@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { CURATED_LORE_QUESTIONS } from '../src/data/curatedLore';
 import { getEligibleItems } from '../src/data/datasetLoader';
 import { defaultMinigameRegistry } from '../src/engine/minigameRegistry';
 import { generateQuestionBatch } from '../src/engine/quizEngine';
@@ -57,8 +58,29 @@ describe('M02 Core Gameplay Minigames', () => {
     expect(ids.size).toBe(25);
   });
 
-  it('runs 1,000-attempt deterministic bulk generation per M02 category', () => {
-    const categories: QuizCategoryId[] = ['classic', 'abilities', 'splash', 'statistics', 'items'];
+  it('exhaustively validates curated canonical Lore questions', () => {
+    const ids = new Set<string>();
+    for (const q of CURATED_LORE_QUESTIONS) {
+      expect(ids.has(q.id)).toBe(false);
+      ids.add(q.id);
+      expect(q.canonStatus).toBe('canonical');
+      expect(q.sourceAttribution.length).toBeGreaterThan(5);
+      expect(q.options).toContain(q.correctAnswer);
+      expect(new Set(q.options).size).toBe(q.options.length);
+      expect(q.hints).toHaveLength(3);
+    }
+  });
+
+  it('runs 1,000-attempt deterministic bulk generation per M02+M03 category', () => {
+    const categories: QuizCategoryId[] = [
+      'classic',
+      'abilities',
+      'splash',
+      'voice',
+      'statistics',
+      'items',
+      'lore',
+    ];
 
     for (const category of categories) {
       const def = defaultMinigameRegistry.get(category);
