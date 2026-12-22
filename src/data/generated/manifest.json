@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "source": "riot-ddragon",
+  "patchVersion": "16.24.1",
+  "locale": "en_US",
+  "generatedAt": "2026-12-22T15:10:19.859Z",
+  "datasetHash": "b18729959679aa111b2ca84a5ee96be4ca000614ded9771b77e0eef49d5320ee",
+  "counts": {
+    "champions": 173,
+    "abilities": 865,
+    "skins": 9328,
+    "items": 859
+  }
+}
