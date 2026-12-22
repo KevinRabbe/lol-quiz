@@ -42,7 +42,7 @@ export const GAMEPLAY_CONFIG: GameplayConfig = {
   appName: 'LoL Quiz',
   appVersion: '0.1.0',
   challengeGeneratorVersion: '1.0.0',
-  storageSchemaVersion: 1,
+  storageSchemaVersion: 2,
   daily: {
     timezone: 'Europe/Berlin',
     resetHour: 3,

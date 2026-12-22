@@ -1,13 +1,14 @@
 # Development Status — LoL Quiz
 
-- **Current Milestone**: M03 — Extended Content (complete) → advancing to M04
-- **Branch**: `milestone/03-extended-content` (merging to `main`)
-- **Dataset**: Riot Data Dragon Patch `16.24.1` (173 champions, 865 abilities, 9,328 skins, 859 items), Meraki Analytics (171 Classic metadata), CommunityDragon VO (173/173 Choose & Ban `.ogg` voice lines), Curated Canonical Lore (12 questions + automated bios/titles/regions).
+- **Current Milestone**: M04 — Daily Challenges & Progression (complete) → advancing to M05
+- **Branch**: `milestone/04-progression` (merging to `main`)
+- **Latest Verified Tests**: 19/19 passing (5 test files)
 
 ## Completed Milestones
 - **M01 — Foundation**: Core engine, Data Dragon pipeline, DST-safe daily infra, persistence, CI/CD.
 - **M02 — Core Gameplay**: Classic, Abilities, Splash Art, Statistics, Items.
-- **M03 — Extended Content**:
-  - **Voice Lines**: Verified CommunityDragon `champion-choose-vo` and `champion-ban-vo` `.ogg` endpoints (`HTTP 200`, `audio/ogg`, `CORS *`) for all 173 champions; implemented audio replay, volume control, difficulty-based clip selection, and non-penalizing playback error skip.
-  - **Lore**: Implemented canonical Lore minigame (curated Universe questions + Data Dragon bios/titles + Meraki regions).
-  - **Tests**: 18/18 tests passing (including 7,000 bulk-generated questions across all 7 categories).
+- **M03 — Extended Content**: Voice Lines (CommunityDragon 173/173 VO `.ogg`) and Lore (curated + automated).
+- **M04 — Daily Challenges & Progression**:
+  - Frozen `DailyChallengeRecord` with full `questionsByCategory`, `scoringVersion`, `resetAtUtc`, `patchVersion`, `generatorVersion`.
+  - Static archive publisher (`scripts/publish-daily.ts` -> `public/daily-archive/2026-12-22.json`).
+  - `src/daily/progression.ts`: daily streak, category streaks, perfect streak, historical-play streak isolation, separate Daily vs Free Play stats, `v1 -> v2` persistence migration.

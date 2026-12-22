@@ -6,7 +6,10 @@ import {
   getNextDailyResetInstant,
   resolveDailyChallengeWithArchive,
 } from '../src/daily/dailyInfrastructure';
+import { applyDailySessionResult } from '../src/daily/progression';
 import { getDatasetManifest } from '../src/data/datasetLoader';
+import { createQuizSession, submitQuestionAnswer } from '../src/engine/quizEngine';
+import { createDefaultPersistedState } from '../src/persistence/storage';
 
 describe('Daily Challenge Infrastructure (Europe/Berlin 03:00)', () => {
   it('rolls over at 03:00 Europe/Berlin on standard CET winter days', () => {
@@ -69,5 +72,67 @@ describe('Daily Challenge Infrastructure (Europe/Berlin 03:00)', () => {
     expect(resolved.wasCreated).toBe(false);
     expect(resolved.record.patchVersion).toBe(manifestV1.patchVersion);
     expect(resolved.record.datasetHash).toBe(manifestV1.datasetHash);
+    expect(resolved.record.questionsByCategory.classic).toHaveLength(1);
+    expect(resolved.record.questionsByCategory.abilities).toHaveLength(3);
+  });
+
+  it('tracks daily, category, and perfect streaks without granting streak credit for historical plays', () => {
+    const manifest = getDatasetManifest();
+    const day1Record = createDailyChallengeRecord('2026-12-20', manifest);
+    const day2Record = createDailyChallengeRecord('2026-12-21', manifest);
+
+    let stats = createDefaultPersistedState().dailyStats;
+    const allCats = ['classic', 'abilities', 'splash', 'voice', 'statistics', 'items', 'lore'] as const;
+
+    // Historical play on 2026-12-20 while active day is 2026-12-21 must NOT grant streak credit
+    const histQuestions = allCats.flatMap((c) => day1Record.questionsByCategory[c] ?? []);
+    let histSession = createQuizSession({
+      sessionId: 'hist-1',
+      mode: 'daily',
+      dailyDateKey: '2026-12-20',
+      categories: [...allCats],
+      difficulty: 'normal',
+      answerInputMode: 'open',
+      targetQuestionCount: histQuestions.length,
+      questions: histQuestions,
+    });
+    for (const q of histQuestions) {
+      histSession = submitQuestionAnswer(histSession, q.expectedAnswerLabel).session;
+      histSession = { ...histSession, currentIndex: histSession.currentIndex + 1 };
+    }
+    stats = applyDailySessionResult({
+      stats,
+      session: histSession,
+      activeDailyDateKey: '2026-12-21',
+      requiredCategories: [...allCats],
+    });
+    expect(stats.dailyStreak).toBe(0);
+    expect(stats.perfectStreak).toBe(0);
+
+    // Current day (2026-12-21) perfect completion grants dailyStreak=1, perfectStreak=1
+    const day2Questions = allCats.flatMap((c) => day2Record.questionsByCategory[c] ?? []);
+    let day2Session = createQuizSession({
+      sessionId: 'day2-1',
+      mode: 'daily',
+      dailyDateKey: '2026-12-21',
+      categories: [...allCats],
+      difficulty: 'normal',
+      answerInputMode: 'open',
+      targetQuestionCount: day2Questions.length,
+      questions: day2Questions,
+    });
+    for (const q of day2Questions) {
+      day2Session = submitQuestionAnswer(day2Session, q.expectedAnswerLabel).session;
+      day2Session = { ...day2Session, currentIndex: day2Session.currentIndex + 1 };
+    }
+    stats = applyDailySessionResult({
+      stats,
+      session: day2Session,
+      activeDailyDateKey: '2026-12-21',
+      requiredCategories: [...allCats],
+    });
+    expect(stats.dailyStreak).toBe(1);
+    expect(stats.perfectStreak).toBe(1);
+    expect(stats.categoryStreaks.abilities).toBe(1);
   });
 });

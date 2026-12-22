@@ -52,10 +52,18 @@ describe('Versioned Local Persistence', () => {
     const storage = createMemoryStorage();
     storage.setItem(STORAGE_KEY, '{not valid json');
     const fromCorrupt = loadPersistedState(storage);
-    expect(fromCorrupt.schemaVersion).toBe(1);
+    expect(fromCorrupt.schemaVersion).toBe(2);
+
+    const fromV1 = migratePersistedState({
+      schemaVersion: 1,
+      dailyStats: { dailyStreak: 3 },
+    });
+    expect(fromV1.schemaVersion).toBe(2);
+    expect(fromV1.dailyStats.dailyStreak).toBe(3);
+    expect(fromV1.dailyStats.dailyProgressByDate).toEqual({});
 
     const fromUnknownVersion = migratePersistedState({ schemaVersion: 999 });
-    expect(fromUnknownVersion.schemaVersion).toBe(1);
+    expect(fromUnknownVersion.schemaVersion).toBe(2);
     expect(fromUnknownVersion.dailyStats.dailyStreak).toBe(0);
   });
 
