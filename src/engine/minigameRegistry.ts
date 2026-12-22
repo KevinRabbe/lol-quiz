@@ -1,37 +1,15 @@
 import { GAMEPLAY_CONFIG } from '../config/gameplay';
+import { abilitiesMinigame } from '../minigames/abilities';
+import { classicMinigame } from '../minigames/classic';
+import { itemsMinigame } from '../minigames/items';
+import { splashMinigame } from '../minigames/splash';
+import { statisticsMinigame } from '../minigames/statistics';
 import type { MinigameDefinition, QuizCategoryId } from '../types/quiz';
 
 const BUILTIN_MINIGAMES: MinigameDefinition[] = [
-  {
-    id: 'classic',
-    name: 'Classic',
-    shortDescription: 'Wordle-style champion guessing with attribute comparisons.',
-    availability: 'foundation',
-    availabilityNote: 'Engine & autocomplete ready; full attribute comparison table scheduled for M02.',
-    supportsOpenAnswer: true,
-    supportsMultipleChoice: false,
-    dailyQuestionCount: GAMEPLAY_CONFIG.daily.classicQuestionCount,
-  },
-  {
-    id: 'abilities',
-    name: 'Abilities',
-    shortDescription: 'Identify champions or abilities from icons and descriptions.',
-    availability: 'foundation',
-    availabilityNote: '865 normalized abilities ready from Data Dragon; gameplay module scheduled for M02.',
-    supportsOpenAnswer: true,
-    supportsMultipleChoice: true,
-    dailyQuestionCount: GAMEPLAY_CONFIG.daily.additionalCategoryQuestionCount,
-  },
-  {
-    id: 'splash',
-    name: 'Splash Art',
-    shortDescription: 'Identify champions and skins from official splash artwork.',
-    availability: 'foundation',
-    availabilityNote: '9,328 skin splash URLs validated; crop/zoom gameplay scheduled for M02.',
-    supportsOpenAnswer: true,
-    supportsMultipleChoice: true,
-    dailyQuestionCount: GAMEPLAY_CONFIG.daily.additionalCategoryQuestionCount,
-  },
+  classicMinigame,
+  abilitiesMinigame,
+  splashMinigame,
   {
     id: 'voice',
     name: 'Voice Lines',
@@ -43,33 +21,15 @@ const BUILTIN_MINIGAMES: MinigameDefinition[] = [
     supportsMultipleChoice: true,
     dailyQuestionCount: GAMEPLAY_CONFIG.daily.additionalCategoryQuestionCount,
   },
-  {
-    id: 'statistics',
-    name: 'Statistics',
-    shortDescription: 'Compare and identify champions by base stats and scaling.',
-    availability: 'foundation',
-    availabilityNote: 'Normalized champion stats ready; question generators scheduled for M02.',
-    supportsOpenAnswer: true,
-    supportsMultipleChoice: true,
-    dailyQuestionCount: GAMEPLAY_CONFIG.daily.additionalCategoryQuestionCount,
-  },
-  {
-    id: 'items',
-    name: 'Items',
-    shortDescription: 'Identify items from icons, descriptions, gold costs, and recipes.',
-    availability: 'foundation',
-    availabilityNote: '859 normalized items ready from Data Dragon; gameplay module scheduled for M02.',
-    supportsOpenAnswer: true,
-    supportsMultipleChoice: true,
-    dailyQuestionCount: GAMEPLAY_CONFIG.daily.additionalCategoryQuestionCount,
-  },
+  statisticsMinigame,
+  itemsMinigame,
   {
     id: 'lore',
     name: 'Lore',
     shortDescription: 'Questions about champions and the League of Legends universe.',
     availability: 'foundation',
     availabilityNote:
-      'Champion bios available in Data Dragon; extended universe lore is an unresolved M03 dependency.',
+      'Scheduled for M03: champion biographies, regions, factions, and curated universe lore.',
     supportsOpenAnswer: true,
     supportsMultipleChoice: true,
     dailyQuestionCount: GAMEPLAY_CONFIG.daily.additionalCategoryQuestionCount,

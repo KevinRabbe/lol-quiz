@@ -1,41 +1,46 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   CalendarClock,
-  Database,
   FileWarning,
-  Layers,
+  Home,
+  Info,
+  Lock,
   Monitor,
+  Play,
   PlayCircle,
-  ShieldCheck,
 } from 'lucide-react';
 import { GAMEPLAY_CONFIG } from './config/gameplay';
-import { getChampions, getDatasetManifest, getItems } from './data/datasetLoader';
+import { getDatasetManifest } from './data/datasetLoader';
 import {
   getDailyDateKey,
   getNextDailyResetInstant,
   resolveDailyChallengeWithArchive,
 } from './daily/dailyInfrastructure';
 import { defaultMinigameRegistry } from './engine/minigameRegistry';
+import { createQuizSession, generateQuestionBatch, getSessionSummary } from './engine/quizEngine';
 import {
   loadPersistedState,
   savePersistedState,
   type PersistedAppState,
 } from './persistence/storage';
-import { EngineDiagnosticRunner } from './components/EngineDiagnosticRunner';
+import type { QuizCategoryId } from './types/quiz';
 import { FeedbackExportModal } from './components/FeedbackExportModal';
+import { QuizPlayer } from './components/QuizPlayer';
 
-type AppTab = 'overview' | 'probe' | 'daily' | 'dataset';
+type AppView = 'home' | 'play' | 'daily' | 'about';
 
 export function App() {
   const manifest = useMemo(() => getDatasetManifest(), []);
-  const champions = useMemo(() => getChampions(), []);
-  const items = useMemo(() => getItems(), []);
   const minigames = useMemo(() => defaultMinigameRegistry.listAll(), []);
 
   const [persistedState, setPersistedState] = useState<PersistedAppState>(() =>
     loadPersistedState(),
   );
-  const [activeTab, setActiveTab] = useState<AppTab>('overview');
+  const [activeView, setActiveView] = useState<AppView>(() =>
+    persistedState.activeSession && !getSessionSummary(persistedState.activeSession).isComplete
+      ? 'play'
+      : 'home',
+  );
   const [feedbackOpen, setFeedbackOpen] = useState(false);
 
   const now = new Date();
@@ -62,7 +67,36 @@ export function App() {
     setPersistedState((prev) => savePersistedState(updater(prev)));
   };
 
+  const startPracticeSession = (category: QuizCategoryId) => {
+    const count = category === 'classic' ? 1 : 5;
+    const seed = `practice-${category}-${Date.now()}`;
+    const batch = generateQuestionBatch({
+      categories: [category],
+      count,
+      seed,
+      difficulty: 'mixed',
+      inputMode: category === 'classic' ? 'open' : 'mixed',
+    });
+
+    const session = createQuizSession({
+      sessionId: seed,
+      mode: 'freeplay',
+      categories: [category],
+      difficulty: 'mixed',
+      answerInputMode: category === 'classic' ? 'open' : 'mixed',
+      targetQuestionCount: count,
+      questions: batch.questions,
+    });
+
+    updateState((prev) => ({
+      ...prev,
+      activeSession: session,
+    }));
+    setActiveView('play');
+  };
+
   const presentationMode = persistedState.preferences.presentationMode;
+  const activeSession = persistedState.activeSession;
   const activeDailyRecord = persistedState.dailyArchive[dailyDateKey];
   const archiveDates = Object.keys(persistedState.dailyArchive).sort((a, b) => b.localeCompare(a));
 
@@ -70,14 +104,14 @@ export function App() {
     <div className={`app-shell ${presentationMode ? 'presentation-mode' : ''}`}>
       <header className="topbar">
         <div className="topbar-inner">
-          <div className="brand">
+          <div className="brand" style={{ cursor: 'pointer' }} onClick={() => setActiveView('home')}>
             <div className="brand-mark" aria-hidden="true">
               LQ
             </div>
             <div>
               <h1 className="brand-title">{GAMEPLAY_CONFIG.appName}</h1>
               <p className="brand-subtitle hide-in-presentation">
-                Patch {manifest.patchVersion} · M01 Foundation
+                Patch {manifest.patchVersion} · Discord &amp; Solo Trivia
               </p>
             </div>
           </div>
@@ -85,35 +119,37 @@ export function App() {
           <nav className="nav-tabs" aria-label="Primary navigation">
             <button
               type="button"
-              className={`nav-tab ${activeTab === 'overview' ? 'active' : ''}`}
-              onClick={() => setActiveTab('overview')}
+              className={`nav-tab ${activeView === 'home' ? 'active' : ''}`}
+              onClick={() => setActiveView('home')}
             >
-              <Layers size={15} />
-              Overview
+              <Home size={15} />
+              Home
             </button>
+            {activeSession && (
+              <button
+                type="button"
+                className={`nav-tab ${activeView === 'play' ? 'active' : ''}`}
+                onClick={() => setActiveView('play')}
+              >
+                <PlayCircle size={15} />
+                Active Quiz
+              </button>
+            )}
             <button
               type="button"
-              className={`nav-tab ${activeTab === 'probe' ? 'active' : ''}`}
-              onClick={() => setActiveTab('probe')}
-            >
-              <PlayCircle size={15} />
-              Engine Probe
-            </button>
-            <button
-              type="button"
-              className={`nav-tab ${activeTab === 'daily' ? 'active' : ''}`}
-              onClick={() => setActiveTab('daily')}
+              className={`nav-tab ${activeView === 'daily' ? 'active' : ''}`}
+              onClick={() => setActiveView('daily')}
             >
               <CalendarClock size={15} />
               Daily &amp; Archive
             </button>
             <button
               type="button"
-              className={`nav-tab ${activeTab === 'dataset' ? 'active' : ''}`}
-              onClick={() => setActiveTab('dataset')}
+              className={`nav-tab ${activeView === 'about' ? 'active' : ''}`}
+              onClick={() => setActiveView('about')}
             >
-              <Database size={15} />
-              Dataset
+              <Info size={15} />
+              About
             </button>
           </nav>
 
@@ -148,116 +184,136 @@ export function App() {
       </header>
 
       <main className="main-content">
-        {activeTab === 'overview' && (
+        {activeView === 'home' && (
           <>
             <section className="card">
-              <div className="card-header">
+              <div className="card-header" style={{ marginBottom: '0.4rem' }}>
                 <div>
-                  <h2 className="card-title">M01 Technical Foundation</h2>
+                  <h2 className="card-title" style={{ fontSize: '1.3rem' }}>
+                    League of Legends Quiz
+                  </h2>
                   <p className="card-subtitle">
-                    Reusable quiz engine, normalized Riot Data Dragon dataset, deterministic daily
-                    infrastructure, and versioned local persistence.
+                    Built for Discord screen sharing and solo play. Pick a category below to start
+                    playing immediately — no account or timer required.
                   </p>
                 </div>
-                <span className="badge badge-cyan">
-                  <ShieldCheck size={13} />
-                  Patch {manifest.patchVersion} Verified
-                </span>
+                <span className="badge badge-cyan">Patch {manifest.patchVersion}</span>
               </div>
 
-              <div className="stat-strip">
-                <div className="stat-box">
-                  <div className="stat-label">Champions</div>
-                  <div className="stat-value">{manifest.counts.champions}</div>
+              {activeSession && !getSessionSummary(activeSession).isComplete && (
+                <div
+                  className="stat-box"
+                  style={{
+                    marginTop: '0.8rem',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    flexWrap: 'wrap',
+                    gap: '0.75rem',
+                    borderColor: 'var(--accent-cyan)',
+                  }}
+                >
+                  <div>
+                    <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>
+                      Unfinished Session Available
+                    </div>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+                      Question {activeSession.currentIndex + 1} of {activeSession.questions.length}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => setActiveView('play')}
+                  >
+                    <Play size={15} />
+                    Resume Session
+                  </button>
                 </div>
-                <div className="stat-box">
-                  <div className="stat-label">Abilities</div>
-                  <div className="stat-value">{manifest.counts.abilities}</div>
-                </div>
-                <div className="stat-box">
-                  <div className="stat-label">Skins</div>
-                  <div className="stat-value">{manifest.counts.skins}</div>
-                </div>
-                <div className="stat-box">
-                  <div className="stat-label">Items</div>
-                  <div className="stat-value">{manifest.counts.items}</div>
-                </div>
-                <div className="stat-box">
-                  <div className="stat-label">Daily Key (Berlin)</div>
-                  <div className="stat-value">{dailyDateKey}</div>
-                </div>
-              </div>
+              )}
             </section>
 
-            <section className="card">
-              <div className="card-header">
-                <div>
-                  <h2 className="card-title">Registered Minigame Categories (7)</h2>
-                  <p className="card-subtitle">
-                    Modular registry contracts prepared for M02 (Core Gameplay) and M03 (Extended
-                    Content).
-                  </p>
-                </div>
-              </div>
-
-              <div className="grid-categories">
-                {minigames.map((mg) => (
+            <section className="grid-categories">
+              {minigames.map((mg) => {
+                const isReady = mg.availability === 'ready';
+                return (
                   <article
                     key={mg.id}
-                    className="stat-box"
-                    style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}
+                    className="card"
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'space-between',
+                      gap: '0.85rem',
+                      opacity: isReady ? 1 : 0.72,
+                    }}
                   >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
-                      <strong style={{ fontSize: '0.96rem' }}>{mg.name}</strong>
-                      <span
-                        className={`badge ${
-                          mg.availability === 'blocked-dependency' ? 'badge-warning' : 'badge-blue'
-                        }`}
-                      >
-                        {mg.availability === 'blocked-dependency'
-                          ? 'M03 Dependency'
-                          : 'Foundation Ready'}
-                      </span>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                        <h3 className="card-title" style={{ fontSize: '1.08rem' }}>{mg.name}</h3>
+                        <span className={`badge ${isReady ? 'badge-success' : 'badge-warning'}`}>
+                          {isReady ? 'Playable' : 'Coming Soon'}
+                        </span>
+                      </div>
+                      <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                        {mg.shortDescription}
+                      </p>
                     </div>
-                    <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
-                      {mg.shortDescription}
-                    </p>
-                    <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--text-muted)' }}>
-                      {mg.availabilityNote}
-                    </p>
+
+                    {isReady ? (
+                      <button
+                        type="button"
+                        className="btn btn-primary"
+                        onClick={() => startPracticeSession(mg.id)}
+                      >
+                        <Play size={15} />
+                        Play {mg.name}
+                      </button>
+                    ) : (
+                      <button type="button" className="btn" disabled title={mg.availabilityNote}>
+                        <Lock size={14} />
+                        Unavailable ({mg.id === 'voice' ? 'M03 Dependency' : 'M03'})
+                      </button>
+                    )}
                   </article>
-                ))}
-              </div>
+                );
+              })}
             </section>
           </>
         )}
 
-        {activeTab === 'probe' && (
-          <EngineDiagnosticRunner
-            activeSession={persistedState.activeSession}
-            onSessionChange={(session) =>
+        {activeView === 'play' && activeSession && (
+          <QuizPlayer
+            session={activeSession}
+            onSessionChange={(next) =>
               updateState((prev) => ({
                 ...prev,
-                activeSession: session,
+                activeSession: next,
               }))
             }
+            onReplay={() => {
+              const firstCategory = activeSession.categories[0] ?? 'classic';
+              startPracticeSession(firstCategory);
+            }}
+            onExitHome={() => setActiveView('home')}
           />
         )}
 
-        {activeTab === 'daily' && (
+        {activeView === 'daily' && (
           <section className="grid-2">
             <div className="card">
               <div className="card-header">
                 <div>
-                  <h2 className="card-title">Deterministic Daily Schedule</h2>
+                  <h2 className="card-title">Daily Challenge Schedule</h2>
                   <p className="card-subtitle">
-                    Resets at 03:00 {GAMEPLAY_CONFIG.daily.timezone} (DST-aware).
+                    Resets at 03:00 {GAMEPLAY_CONFIG.daily.timezone} (DST-aware). Full Daily
+                    progression launches in M04.
                   </p>
                 </div>
                 <span className="badge badge-cyan">{dailyDateKey}</span>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', fontSize: '0.88rem' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', fontSize: '0.88rem' }}>
                 <div>
                   <span style={{ color: 'var(--text-secondary)' }}>Next Reset (UTC): </span>
                   <span className="mono">{nextReset.toISOString()}</span>
@@ -266,126 +322,51 @@ export function App() {
                   <span style={{ color: 'var(--text-secondary)' }}>Challenge Version: </span>
                   <span className="mono">{activeDailyRecord?.challengeVersion ?? 'Generating...'}</span>
                 </div>
-                <div>
-                  <span style={{ color: 'var(--text-secondary)' }}>Frozen in Archive: </span>
-                  <span className="mono">{activeDailyRecord?.frozen ? 'true' : 'false'}</span>
-                </div>
               </div>
-
-              {activeDailyRecord && (
-                <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                  {activeDailyRecord.slots.map((slot) => (
-                    <div
-                      key={slot.category}
-                      className="stat-box"
-                      style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
-                    >
-                      <span style={{ textTransform: 'capitalize', fontWeight: 600 }}>
-                        {slot.category} ({slot.questionCount}q)
-                      </span>
-                      <span className="mono" style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                        {slot.seed}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
             </div>
 
             <div className="card">
               <div className="card-header">
                 <div>
-                  <h2 className="card-title">Historical Challenge Archive</h2>
+                  <h2 className="card-title">Archived Daily Manifests</h2>
                   <p className="card-subtitle">
-                    Published challenges stay locked to their original patch and generator version.
+                    Published manifests are frozen against patch and generator updates.
                   </p>
                 </div>
               </div>
-              {archiveDates.length === 0 ? (
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-                  No archived challenges recorded yet.
-                </p>
-              ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                  {archiveDates.map((dateKey) => {
-                    const rec = persistedState.dailyArchive[dateKey];
-                    if (!rec) return null;
-                    return (
-                      <div key={dateKey} className="stat-box">
-                        <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                          <strong className="mono">{rec.dailyDateKey}</strong>
-                          <span className="badge badge-success">Frozen</span>
-                        </div>
-                        <div className="mono" style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
-                          Patch {rec.patchVersion} · Gen {rec.generatorVersion} · Hash {rec.datasetHash.slice(0, 12)}
-                        </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                {archiveDates.map((dateKey) => {
+                  const rec = persistedState.dailyArchive[dateKey];
+                  if (!rec) return null;
+                  return (
+                    <div key={dateKey} className="stat-box">
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <strong className="mono">{rec.dailyDateKey}</strong>
+                        <span className="badge badge-success">Frozen</span>
                       </div>
-                    );
-                  })}
-                </div>
-              )}
+                      <div className="mono" style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
+                        Patch {rec.patchVersion} · Gen {rec.generatorVersion}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </section>
         )}
 
-        {activeTab === 'dataset' && (
-          <section className="card">
-            <div className="card-header">
-              <div>
-                <h2 className="card-title">Validated Riot Data Dragon Snapshot</h2>
-                <p className="card-subtitle">
-                  Source: <span className="mono">{manifest.source}</span> · Hash:{' '}
-                  <span className="mono">{manifest.datasetHash.slice(0, 16)}...</span>
-                </p>
-              </div>
-              <span className="badge badge-success">Schema v{manifest.schemaVersion}</span>
-            </div>
-
-            <div className="grid-2">
-              <div className="stat-box">
-                <div className="stat-label">Sample Champions ({champions.length} total)</div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.6rem' }}>
-                  {champions.slice(0, 5).map((c) => (
-                    <div key={c.id} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                      <img
-                        src={c.portraitUrl}
-                        alt={c.name}
-                        className="autocomplete-portrait"
-                        loading="lazy"
-                      />
-                      <div>
-                        <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>{c.name}</div>
-                        <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                          {c.title} · {c.spells.length} spells · {c.skins.length} skins
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="stat-box">
-                <div className="stat-label">Sample Items ({items.length} total)</div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.6rem' }}>
-                  {items.slice(0, 5).map((item) => (
-                    <div key={item.id} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                      <img
-                        src={item.imageUrl}
-                        alt={item.name}
-                        className="autocomplete-portrait"
-                        loading="lazy"
-                      />
-                      <div>
-                        <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>{item.name}</div>
-                        <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                          {item.gold.total}g · {item.from.length} components
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
+        {activeView === 'about' && (
+          <section className="card" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <h2 className="card-title">About &amp; Attribution</h2>
+            <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+              LoL Quiz is an independent, free-to-play fan project designed for Discord screen
+              sharing and solo League of Legends trivia.
+            </p>
+            <ul style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+              <li>Champion, ability, skin, stat, and item data: Riot Data Dragon (Patch {manifest.patchVersion}).</li>
+              <li>Classic champion region, position, and release year metadata: Meraki Analytics CDN.</li>
+              <li>No accounts, no paid services, and no mandatory countdown timers.</li>
+            </ul>
           </section>
         )}
       </main>

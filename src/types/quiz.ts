@@ -77,6 +77,8 @@ export interface QuizSessionState {
   questions: QuizQuestion[];
   currentIndex: number;
   revealedHintsByQuestion: Record<string, number>;
+  classicGuessesByQuestion?: Record<string, string[]>;
+  surrenderedByQuestion?: Record<string, boolean>;
   answers: AnsweredQuestionRecord[];
   startedAt: string;
   completedAt?: string;
