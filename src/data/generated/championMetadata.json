@@ -1,0 +1,1952 @@
+[
+  {
+    "championId": "Aatrox",
+    "source": "meraki-analytics",
+    "region": "Runeterra",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2013,
+    "releaseDate": "2013-06-13"
+  },
+  {
+    "championId": "Ahri",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2011,
+    "releaseDate": "2011-12-14"
+  },
+  {
+    "championId": "Akali",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Middle",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2010,
+    "releaseDate": "2010-05-11"
+  },
+  {
+    "championId": "Akshan",
+    "source": "meraki-analytics",
+    "region": "Shurima",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2021,
+    "releaseDate": "2021-07-22"
+  },
+  {
+    "championId": "Alistar",
+    "source": "meraki-analytics",
+    "region": "Runeterra",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-02-21"
+  },
+  {
+    "championId": "Ambessa",
+    "source": "meraki-analytics",
+    "region": "Noxus",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2024,
+    "releaseDate": "2024-11-06"
+  },
+  {
+    "championId": "Amumu",
+    "source": "meraki-analytics",
+    "region": "Shurima",
+    "positions": [
+      "Jungle",
+      "Support"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-06-26"
+  },
+  {
+    "championId": "Anivia",
+    "source": "meraki-analytics",
+    "region": "Freljord",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2009,
+    "releaseDate": "2009-07-10"
+  },
+  {
+    "championId": "Annie",
+    "source": "meraki-analytics",
+    "region": "Runeterra",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2009,
+    "releaseDate": "2009-02-21"
+  },
+  {
+    "championId": "Aphelios",
+    "source": "meraki-analytics",
+    "region": "Targon",
+    "positions": [
+      "Bottom"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2019,
+    "releaseDate": "2019-12-11"
+  },
+  {
+    "championId": "Ashe",
+    "source": "meraki-analytics",
+    "region": "Freljord",
+    "positions": [
+      "Bottom",
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2009,
+    "releaseDate": "2009-02-21"
+  },
+  {
+    "championId": "AurelionSol",
+    "source": "meraki-analytics",
+    "region": "Runeterra",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2016,
+    "releaseDate": "2016-03-24"
+  },
+  {
+    "championId": "Aurora",
+    "source": "meraki-analytics",
+    "region": "Freljord",
+    "positions": [
+      "Middle",
+      "Top"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2024,
+    "releaseDate": "2024-07-17"
+  },
+  {
+    "championId": "Azir",
+    "source": "meraki-analytics",
+    "region": "Shurima",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2014,
+    "releaseDate": "2014-09-16"
+  },
+  {
+    "championId": "Bard",
+    "source": "meraki-analytics",
+    "region": "Runeterra",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2015,
+    "releaseDate": "2015-03-12"
+  },
+  {
+    "championId": "Belveth",
+    "source": "meraki-analytics",
+    "region": "Void",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2022,
+    "releaseDate": "2022-06-09"
+  },
+  {
+    "championId": "Blitzcrank",
+    "source": "meraki-analytics",
+    "region": "Zaun",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-09-02"
+  },
+  {
+    "championId": "Brand",
+    "source": "meraki-analytics",
+    "region": "Runeterra",
+    "positions": [
+      "Jungle",
+      "Middle",
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2011,
+    "releaseDate": "2011-04-12"
+  },
+  {
+    "championId": "Braum",
+    "source": "meraki-analytics",
+    "region": "Freljord",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2014,
+    "releaseDate": "2014-05-12"
+  },
+  {
+    "championId": "Briar",
+    "source": "meraki-analytics",
+    "region": "Noxus",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2023,
+    "releaseDate": "2023-09-14"
+  },
+  {
+    "championId": "Caitlyn",
+    "source": "meraki-analytics",
+    "region": "Piltover",
+    "positions": [
+      "Bottom"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2011,
+    "releaseDate": "2011-01-04"
+  },
+  {
+    "championId": "Camille",
+    "source": "meraki-analytics",
+    "region": "Piltover",
+    "positions": [
+      "Support",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2016,
+    "releaseDate": "2016-12-07"
+  },
+  {
+    "championId": "Cassiopeia",
+    "source": "meraki-analytics",
+    "region": "Noxus",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2010,
+    "releaseDate": "2010-12-14"
+  },
+  {
+    "championId": "Chogath",
+    "source": "meraki-analytics",
+    "region": "Void",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-06-26"
+  },
+  {
+    "championId": "Corki",
+    "source": "meraki-analytics",
+    "region": "Bandle City",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2009,
+    "releaseDate": "2009-09-19"
+  },
+  {
+    "championId": "Darius",
+    "source": "meraki-analytics",
+    "region": "Noxus",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2012,
+    "releaseDate": "2012-05-23"
+  },
+  {
+    "championId": "Diana",
+    "source": "meraki-analytics",
+    "region": "Targon",
+    "positions": [
+      "Jungle",
+      "Middle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2012,
+    "releaseDate": "2012-08-07"
+  },
+  {
+    "championId": "DrMundo",
+    "source": "meraki-analytics",
+    "region": "Zaun",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-09-02"
+  },
+  {
+    "championId": "Draven",
+    "source": "meraki-analytics",
+    "region": "Noxus",
+    "positions": [
+      "Bottom"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2012,
+    "releaseDate": "2012-06-06"
+  },
+  {
+    "championId": "Ekko",
+    "source": "meraki-analytics",
+    "region": "Zaun",
+    "positions": [
+      "Jungle",
+      "Middle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2015,
+    "releaseDate": "2015-05-29"
+  },
+  {
+    "championId": "Elise",
+    "source": "meraki-analytics",
+    "region": "Shadow Isles",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2012,
+    "releaseDate": "2012-10-26"
+  },
+  {
+    "championId": "Evelynn",
+    "source": "meraki-analytics",
+    "region": "Runeterra",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-05-01"
+  },
+  {
+    "championId": "Ezreal",
+    "source": "meraki-analytics",
+    "region": "Piltover",
+    "positions": [
+      "Bottom"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2010,
+    "releaseDate": "2010-03-16"
+  },
+  {
+    "championId": "Fiddlesticks",
+    "source": "meraki-analytics",
+    "region": "Runeterra",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2009,
+    "releaseDate": "2009-02-21"
+  },
+  {
+    "championId": "Fiora",
+    "source": "meraki-analytics",
+    "region": "Demacia",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2012,
+    "releaseDate": "2012-02-29"
+  },
+  {
+    "championId": "Fizz",
+    "source": "meraki-analytics",
+    "region": "Runeterra",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2011,
+    "releaseDate": "2011-11-15"
+  },
+  {
+    "championId": "Galio",
+    "source": "meraki-analytics",
+    "region": "Demacia",
+    "positions": [
+      "Middle",
+      "Support"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2010,
+    "releaseDate": "2010-08-10"
+  },
+  {
+    "championId": "Gangplank",
+    "source": "meraki-analytics",
+    "region": "Bilgewater",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-08-19"
+  },
+  {
+    "championId": "Garen",
+    "source": "meraki-analytics",
+    "region": "Demacia",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2010,
+    "releaseDate": "2010-04-27"
+  },
+  {
+    "championId": "Gnar",
+    "source": "meraki-analytics",
+    "region": "Freljord",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2014,
+    "releaseDate": "2014-08-14"
+  },
+  {
+    "championId": "Gragas",
+    "source": "meraki-analytics",
+    "region": "Freljord",
+    "positions": [
+      "Jungle",
+      "Middle",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2010,
+    "releaseDate": "2010-02-02"
+  },
+  {
+    "championId": "Graves",
+    "source": "meraki-analytics",
+    "region": "Bilgewater",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2011,
+    "releaseDate": "2011-10-19"
+  },
+  {
+    "championId": "Gwen",
+    "source": "meraki-analytics",
+    "region": "Shadow Isles",
+    "positions": [
+      "Jungle",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2021,
+    "releaseDate": "2021-04-15"
+  },
+  {
+    "championId": "Hecarim",
+    "source": "meraki-analytics",
+    "region": "Shadow Isles",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2012,
+    "releaseDate": "2012-04-18"
+  },
+  {
+    "championId": "Heimerdinger",
+    "source": "meraki-analytics",
+    "region": "Piltover",
+    "positions": [
+      "Middle",
+      "Support",
+      "Top"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2009,
+    "releaseDate": "2009-10-10"
+  },
+  {
+    "championId": "Hwei",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Middle",
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2023,
+    "releaseDate": "2023-12-05"
+  },
+  {
+    "championId": "Illaoi",
+    "source": "meraki-analytics",
+    "region": "Bilgewater",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2015,
+    "releaseDate": "2015-11-24"
+  },
+  {
+    "championId": "Irelia",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Middle",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2010,
+    "releaseDate": "2010-11-16"
+  },
+  {
+    "championId": "Ivern",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2016,
+    "releaseDate": "2016-10-05"
+  },
+  {
+    "championId": "Janna",
+    "source": "meraki-analytics",
+    "region": "Zaun",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2009,
+    "releaseDate": "2009-09-02"
+  },
+  {
+    "championId": "JarvanIV",
+    "source": "meraki-analytics",
+    "region": "Demacia",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2011,
+    "releaseDate": "2011-03-01"
+  },
+  {
+    "championId": "Jax",
+    "source": "meraki-analytics",
+    "region": "Runeterra",
+    "positions": [
+      "Jungle",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-02-21"
+  },
+  {
+    "championId": "Jayce",
+    "source": "meraki-analytics",
+    "region": "Piltover",
+    "positions": [
+      "Middle",
+      "Top"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2012,
+    "releaseDate": "2012-07-07"
+  },
+  {
+    "championId": "Jhin",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Bottom"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2016,
+    "releaseDate": "2016-02-01"
+  },
+  {
+    "championId": "Jinx",
+    "source": "meraki-analytics",
+    "region": "Zaun",
+    "positions": [
+      "Bottom"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2013,
+    "releaseDate": "2013-10-10"
+  },
+  {
+    "championId": "KSante",
+    "source": "meraki-analytics",
+    "region": "Shurima",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2022,
+    "releaseDate": "2022-11-02"
+  },
+  {
+    "championId": "Kaisa",
+    "source": "meraki-analytics",
+    "region": "Void",
+    "positions": [
+      "Bottom"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2018,
+    "releaseDate": "2018-03-07"
+  },
+  {
+    "championId": "Kalista",
+    "source": "meraki-analytics",
+    "region": "Shadow Isles",
+    "positions": [
+      "Bottom"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2014,
+    "releaseDate": "2014-11-20"
+  },
+  {
+    "championId": "Karma",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Middle",
+      "Support",
+      "Top"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2011,
+    "releaseDate": "2011-02-01"
+  },
+  {
+    "championId": "Karthus",
+    "source": "meraki-analytics",
+    "region": "Shadow Isles",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2009,
+    "releaseDate": "2009-06-12"
+  },
+  {
+    "championId": "Kassadin",
+    "source": "meraki-analytics",
+    "region": "Void",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-08-07"
+  },
+  {
+    "championId": "Katarina",
+    "source": "meraki-analytics",
+    "region": "Noxus",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-09-19"
+  },
+  {
+    "championId": "Kayle",
+    "source": "meraki-analytics",
+    "region": "Demacia",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-02-21"
+  },
+  {
+    "championId": "Kayn",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2017,
+    "releaseDate": "2017-07-12"
+  },
+  {
+    "championId": "Kennen",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2010,
+    "releaseDate": "2010-04-08"
+  },
+  {
+    "championId": "Khazix",
+    "source": "meraki-analytics",
+    "region": "Void",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2012,
+    "releaseDate": "2012-09-27"
+  },
+  {
+    "championId": "Kindred",
+    "source": "meraki-analytics",
+    "region": "Runeterra",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2015,
+    "releaseDate": "2015-10-14"
+  },
+  {
+    "championId": "Kled",
+    "source": "meraki-analytics",
+    "region": "Noxus",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2016,
+    "releaseDate": "2016-08-10"
+  },
+  {
+    "championId": "KogMaw",
+    "source": "meraki-analytics",
+    "region": "Void",
+    "positions": [
+      "Bottom"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2010,
+    "releaseDate": "2010-06-24"
+  },
+  {
+    "championId": "Leblanc",
+    "source": "meraki-analytics",
+    "region": "Noxus",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2010,
+    "releaseDate": "2010-11-02"
+  },
+  {
+    "championId": "LeeSin",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2011,
+    "releaseDate": "2011-04-01"
+  },
+  {
+    "championId": "Leona",
+    "source": "meraki-analytics",
+    "region": "Targon",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2011,
+    "releaseDate": "2011-07-13"
+  },
+  {
+    "championId": "Lillia",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2020,
+    "releaseDate": "2020-07-22"
+  },
+  {
+    "championId": "Lissandra",
+    "source": "meraki-analytics",
+    "region": "Freljord",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2013,
+    "releaseDate": "2013-04-30"
+  },
+  {
+    "championId": "Lucian",
+    "source": "meraki-analytics",
+    "region": "Runeterra",
+    "positions": [
+      "Bottom"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2013,
+    "releaseDate": "2013-08-22"
+  },
+  {
+    "championId": "Lulu",
+    "source": "meraki-analytics",
+    "region": "Bandle City",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2012,
+    "releaseDate": "2012-03-20"
+  },
+  {
+    "championId": "Lux",
+    "source": "meraki-analytics",
+    "region": "Demacia",
+    "positions": [
+      "Middle",
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2010,
+    "releaseDate": "2010-10-19"
+  },
+  {
+    "championId": "Malphite",
+    "source": "meraki-analytics",
+    "region": "Ixtal",
+    "positions": [
+      "Middle",
+      "Support",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-09-02"
+  },
+  {
+    "championId": "Malzahar",
+    "source": "meraki-analytics",
+    "region": "Void",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2010,
+    "releaseDate": "2010-06-01"
+  },
+  {
+    "championId": "Maokai",
+    "source": "meraki-analytics",
+    "region": "Shadow Isles",
+    "positions": [
+      "Jungle",
+      "Support"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2011,
+    "releaseDate": "2011-02-16"
+  },
+  {
+    "championId": "MasterYi",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-02-21"
+  },
+  {
+    "championId": "Mel",
+    "source": "meraki-analytics",
+    "region": "Noxus",
+    "positions": [
+      "Middle",
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2025,
+    "releaseDate": "2025-01-23"
+  },
+  {
+    "championId": "Milio",
+    "source": "meraki-analytics",
+    "region": "Ixtal",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2023,
+    "releaseDate": "2023-03-23"
+  },
+  {
+    "championId": "MissFortune",
+    "source": "meraki-analytics",
+    "region": "Bilgewater",
+    "positions": [
+      "Bottom"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2010,
+    "releaseDate": "2010-09-08"
+  },
+  {
+    "championId": "Mordekaiser",
+    "source": "meraki-analytics",
+    "region": "Noxus",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2010,
+    "releaseDate": "2010-02-24"
+  },
+  {
+    "championId": "Morgana",
+    "source": "meraki-analytics",
+    "region": "Demacia",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2009,
+    "releaseDate": "2009-02-21"
+  },
+  {
+    "championId": "Naafiri",
+    "source": "meraki-analytics",
+    "region": "Shurima",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2023,
+    "releaseDate": "2023-07-19"
+  },
+  {
+    "championId": "Nami",
+    "source": "meraki-analytics",
+    "region": "Runeterra",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2012,
+    "releaseDate": "2012-12-07"
+  },
+  {
+    "championId": "Nasus",
+    "source": "meraki-analytics",
+    "region": "Shurima",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-10-01"
+  },
+  {
+    "championId": "Nautilus",
+    "source": "meraki-analytics",
+    "region": "Bilgewater",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2012,
+    "releaseDate": "2012-02-14"
+  },
+  {
+    "championId": "Neeko",
+    "source": "meraki-analytics",
+    "region": "Ixtal",
+    "positions": [
+      "Middle",
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2018,
+    "releaseDate": "2018-12-05"
+  },
+  {
+    "championId": "Nidalee",
+    "source": "meraki-analytics",
+    "region": "Ixtal",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2009,
+    "releaseDate": "2009-12-17"
+  },
+  {
+    "championId": "Nilah",
+    "source": "meraki-analytics",
+    "region": "Bilgewater",
+    "positions": [
+      "Bottom"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2022,
+    "releaseDate": "2022-07-13"
+  },
+  {
+    "championId": "Nocturne",
+    "source": "meraki-analytics",
+    "region": "Runeterra",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2011,
+    "releaseDate": "2011-03-15"
+  },
+  {
+    "championId": "Nunu",
+    "source": "meraki-analytics",
+    "region": "Freljord",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-02-21"
+  },
+  {
+    "championId": "Olaf",
+    "source": "meraki-analytics",
+    "region": "Freljord",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2010,
+    "releaseDate": "2010-06-09"
+  },
+  {
+    "championId": "Orianna",
+    "source": "meraki-analytics",
+    "region": "Piltover",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2011,
+    "releaseDate": "2011-06-01"
+  },
+  {
+    "championId": "Ornn",
+    "source": "meraki-analytics",
+    "region": "Freljord",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2017,
+    "releaseDate": "2017-08-23"
+  },
+  {
+    "championId": "Pantheon",
+    "source": "meraki-analytics",
+    "region": "Targon",
+    "positions": [
+      "Jungle",
+      "Middle",
+      "Support",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2010,
+    "releaseDate": "2010-02-02"
+  },
+  {
+    "championId": "Poppy",
+    "source": "meraki-analytics",
+    "region": "Demacia",
+    "positions": [
+      "Jungle",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2010,
+    "releaseDate": "2010-01-13"
+  },
+  {
+    "championId": "Pyke",
+    "source": "meraki-analytics",
+    "region": "Bilgewater",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2018,
+    "releaseDate": "2018-05-31"
+  },
+  {
+    "championId": "Qiyana",
+    "source": "meraki-analytics",
+    "region": "Ixtal",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2019,
+    "releaseDate": "2019-06-28"
+  },
+  {
+    "championId": "Quinn",
+    "source": "meraki-analytics",
+    "region": "Demacia",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2013,
+    "releaseDate": "2013-03-01"
+  },
+  {
+    "championId": "Rakan",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2017,
+    "releaseDate": "2017-04-19"
+  },
+  {
+    "championId": "Rammus",
+    "source": "meraki-analytics",
+    "region": "Shurima",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-07-10"
+  },
+  {
+    "championId": "RekSai",
+    "source": "meraki-analytics",
+    "region": "Void",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2014,
+    "releaseDate": "2014-12-11"
+  },
+  {
+    "championId": "Rell",
+    "source": "meraki-analytics",
+    "region": "Noxus",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2020,
+    "releaseDate": "2020-12-10"
+  },
+  {
+    "championId": "Renata",
+    "source": "meraki-analytics",
+    "region": "Zaun",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2022,
+    "releaseDate": "2022-02-17"
+  },
+  {
+    "championId": "Renekton",
+    "source": "meraki-analytics",
+    "region": "Shurima",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2011,
+    "releaseDate": "2011-01-18"
+  },
+  {
+    "championId": "Rengar",
+    "source": "meraki-analytics",
+    "region": "Ixtal",
+    "positions": [
+      "Jungle",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2012,
+    "releaseDate": "2012-08-21"
+  },
+  {
+    "championId": "Riven",
+    "source": "meraki-analytics",
+    "region": "Noxus",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2011,
+    "releaseDate": "2011-09-14"
+  },
+  {
+    "championId": "Rumble",
+    "source": "meraki-analytics",
+    "region": "Bandle City",
+    "positions": [
+      "Middle",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2011,
+    "releaseDate": "2011-04-26"
+  },
+  {
+    "championId": "Ryze",
+    "source": "meraki-analytics",
+    "region": "Runeterra",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2009,
+    "releaseDate": "2009-02-21"
+  },
+  {
+    "championId": "Samira",
+    "source": "meraki-analytics",
+    "region": "Noxus",
+    "positions": [
+      "Bottom"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2020,
+    "releaseDate": "2020-09-21"
+  },
+  {
+    "championId": "Sejuani",
+    "source": "meraki-analytics",
+    "region": "Freljord",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2012,
+    "releaseDate": "2012-01-17"
+  },
+  {
+    "championId": "Senna",
+    "source": "meraki-analytics",
+    "region": "Runeterra",
+    "positions": [
+      "Bottom",
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2019,
+    "releaseDate": "2019-11-10"
+  },
+  {
+    "championId": "Seraphine",
+    "source": "meraki-analytics",
+    "region": "Piltover",
+    "positions": [
+      "Bottom",
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2020,
+    "releaseDate": "2020-10-29"
+  },
+  {
+    "championId": "Sett",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2020,
+    "releaseDate": "2020-01-14"
+  },
+  {
+    "championId": "Shaco",
+    "source": "meraki-analytics",
+    "region": "Runeterra",
+    "positions": [
+      "Jungle",
+      "Support"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-10-10"
+  },
+  {
+    "championId": "Shen",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Support",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2010,
+    "releaseDate": "2010-03-24"
+  },
+  {
+    "championId": "Shyvana",
+    "source": "meraki-analytics",
+    "region": "Demacia",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2011,
+    "releaseDate": "2011-11-01"
+  },
+  {
+    "championId": "Singed",
+    "source": "meraki-analytics",
+    "region": "Zaun",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-04-18"
+  },
+  {
+    "championId": "Sion",
+    "source": "meraki-analytics",
+    "region": "Noxus",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-02-21"
+  },
+  {
+    "championId": "Sivir",
+    "source": "meraki-analytics",
+    "region": "Shurima",
+    "positions": [
+      "Bottom"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2009,
+    "releaseDate": "2009-02-21"
+  },
+  {
+    "championId": "Skarner",
+    "source": "meraki-analytics",
+    "region": "Ixtal",
+    "positions": [
+      "Jungle",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2011,
+    "releaseDate": "2011-08-09"
+  },
+  {
+    "championId": "Smolder",
+    "source": "meraki-analytics",
+    "region": "Runeterra",
+    "positions": [
+      "Bottom",
+      "Middle",
+      "Top"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2024,
+    "releaseDate": "2024-01-31"
+  },
+  {
+    "championId": "Sona",
+    "source": "meraki-analytics",
+    "region": "Demacia",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2010,
+    "releaseDate": "2010-09-21"
+  },
+  {
+    "championId": "Soraka",
+    "source": "meraki-analytics",
+    "region": "Targon",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2009,
+    "releaseDate": "2009-02-21"
+  },
+  {
+    "championId": "Swain",
+    "source": "meraki-analytics",
+    "region": "Noxus",
+    "positions": [
+      "Bottom",
+      "Middle",
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2010,
+    "releaseDate": "2010-10-05"
+  },
+  {
+    "championId": "Sylas",
+    "source": "meraki-analytics",
+    "region": "Demacia",
+    "positions": [
+      "Middle",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2019,
+    "releaseDate": "2019-01-25"
+  },
+  {
+    "championId": "Syndra",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2012,
+    "releaseDate": "2012-09-13"
+  },
+  {
+    "championId": "TahmKench",
+    "source": "meraki-analytics",
+    "region": "Runeterra",
+    "positions": [
+      "Support",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2015,
+    "releaseDate": "2015-07-09"
+  },
+  {
+    "championId": "Taliyah",
+    "source": "meraki-analytics",
+    "region": "Shurima",
+    "positions": [
+      "Jungle",
+      "Middle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2016,
+    "releaseDate": "2016-05-18"
+  },
+  {
+    "championId": "Talon",
+    "source": "meraki-analytics",
+    "region": "Noxus",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2011,
+    "releaseDate": "2011-08-24"
+  },
+  {
+    "championId": "Taric",
+    "source": "meraki-analytics",
+    "region": "Targon",
+    "positions": [
+      "Middle",
+      "Support"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-08-19"
+  },
+  {
+    "championId": "Teemo",
+    "source": "meraki-analytics",
+    "region": "Bandle City",
+    "positions": [
+      "Jungle",
+      "Support",
+      "Top"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2009,
+    "releaseDate": "2009-02-21"
+  },
+  {
+    "championId": "Thresh",
+    "source": "meraki-analytics",
+    "region": "Shadow Isles",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2013,
+    "releaseDate": "2013-01-23"
+  },
+  {
+    "championId": "Tristana",
+    "source": "meraki-analytics",
+    "region": "Bandle City",
+    "positions": [
+      "Bottom",
+      "Middle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2009,
+    "releaseDate": "2009-02-21"
+  },
+  {
+    "championId": "Trundle",
+    "source": "meraki-analytics",
+    "region": "Freljord",
+    "positions": [
+      "Jungle",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2010,
+    "releaseDate": "2010-12-01"
+  },
+  {
+    "championId": "Tryndamere",
+    "source": "meraki-analytics",
+    "region": "Freljord",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-05-01"
+  },
+  {
+    "championId": "TwistedFate",
+    "source": "meraki-analytics",
+    "region": "Bilgewater",
+    "positions": [
+      "Bottom",
+      "Middle",
+      "Top"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2009,
+    "releaseDate": "2009-02-21"
+  },
+  {
+    "championId": "Twitch",
+    "source": "meraki-analytics",
+    "region": "Zaun",
+    "positions": [
+      "Bottom",
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2009,
+    "releaseDate": "2009-05-01"
+  },
+  {
+    "championId": "Udyr",
+    "source": "meraki-analytics",
+    "region": "Freljord",
+    "positions": [
+      "Jungle",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-12-02"
+  },
+  {
+    "championId": "Urgot",
+    "source": "meraki-analytics",
+    "region": "Zaun",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2010,
+    "releaseDate": "2010-08-24"
+  },
+  {
+    "championId": "Varus",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Bottom"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2012,
+    "releaseDate": "2012-05-08"
+  },
+  {
+    "championId": "Vayne",
+    "source": "meraki-analytics",
+    "region": "Demacia",
+    "positions": [
+      "Bottom",
+      "Top"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2011,
+    "releaseDate": "2011-05-10"
+  },
+  {
+    "championId": "Veigar",
+    "source": "meraki-analytics",
+    "region": "Bandle City",
+    "positions": [
+      "Middle",
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2009,
+    "releaseDate": "2009-07-24"
+  },
+  {
+    "championId": "Velkoz",
+    "source": "meraki-analytics",
+    "region": "Void",
+    "positions": [
+      "Middle",
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2014,
+    "releaseDate": "2014-02-27"
+  },
+  {
+    "championId": "Vex",
+    "source": "meraki-analytics",
+    "region": "Shadow Isles",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2021,
+    "releaseDate": "2021-09-23"
+  },
+  {
+    "championId": "Vi",
+    "source": "meraki-analytics",
+    "region": "Piltover",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2012,
+    "releaseDate": "2012-12-19"
+  },
+  {
+    "championId": "Viego",
+    "source": "meraki-analytics",
+    "region": "Shadow Isles",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2021,
+    "releaseDate": "2021-01-21"
+  },
+  {
+    "championId": "Viktor",
+    "source": "meraki-analytics",
+    "region": "Zaun",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2011,
+    "releaseDate": "2011-12-29"
+  },
+  {
+    "championId": "Vladimir",
+    "source": "meraki-analytics",
+    "region": "Noxus",
+    "positions": [
+      "Middle",
+      "Top"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2010,
+    "releaseDate": "2010-07-27"
+  },
+  {
+    "championId": "Volibear",
+    "source": "meraki-analytics",
+    "region": "Freljord",
+    "positions": [
+      "Jungle",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2011,
+    "releaseDate": "2011-11-29"
+  },
+  {
+    "championId": "Warwick",
+    "source": "meraki-analytics",
+    "region": "Zaun",
+    "positions": [
+      "Jungle",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2009,
+    "releaseDate": "2009-02-21"
+  },
+  {
+    "championId": "MonkeyKing",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Jungle",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2011,
+    "releaseDate": "2011-07-26"
+  },
+  {
+    "championId": "Xayah",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Bottom"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2017,
+    "releaseDate": "2017-04-19"
+  },
+  {
+    "championId": "Xerath",
+    "source": "meraki-analytics",
+    "region": "Shurima",
+    "positions": [
+      "Middle",
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2011,
+    "releaseDate": "2011-10-05"
+  },
+  {
+    "championId": "XinZhao",
+    "source": "meraki-analytics",
+    "region": "Demacia",
+    "positions": [
+      "Jungle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2010,
+    "releaseDate": "2010-07-13"
+  },
+  {
+    "championId": "Yasuo",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Bottom",
+      "Middle",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2013,
+    "releaseDate": "2013-12-13"
+  },
+  {
+    "championId": "Yone",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Middle",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2020,
+    "releaseDate": "2020-08-06"
+  },
+  {
+    "championId": "Yorick",
+    "source": "meraki-analytics",
+    "region": "Shadow Isles",
+    "positions": [
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2011,
+    "releaseDate": "2011-06-22"
+  },
+  {
+    "championId": "Yunara",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Bottom"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2025,
+    "releaseDate": "2025-07-16"
+  },
+  {
+    "championId": "Yuumi",
+    "source": "meraki-analytics",
+    "region": "Bandle City",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2019,
+    "releaseDate": "2019-05-14"
+  },
+  {
+    "championId": "Zac",
+    "source": "meraki-analytics",
+    "region": "Zaun",
+    "positions": [
+      "Jungle",
+      "Support",
+      "Top"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2013,
+    "releaseDate": "2013-03-29"
+  },
+  {
+    "championId": "Zed",
+    "source": "meraki-analytics",
+    "region": "Ionia",
+    "positions": [
+      "Jungle",
+      "Middle"
+    ],
+    "attackType": "Melee",
+    "releaseYear": 2012,
+    "releaseDate": "2012-11-13"
+  },
+  {
+    "championId": "Zeri",
+    "source": "meraki-analytics",
+    "region": "Zaun",
+    "positions": [
+      "Bottom"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2022,
+    "releaseDate": "2022-01-20"
+  },
+  {
+    "championId": "Ziggs",
+    "source": "meraki-analytics",
+    "region": "Zaun",
+    "positions": [
+      "Bottom",
+      "Middle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2012,
+    "releaseDate": "2012-02-01"
+  },
+  {
+    "championId": "Zilean",
+    "source": "meraki-analytics",
+    "region": "Runeterra",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2009,
+    "releaseDate": "2009-04-18"
+  },
+  {
+    "championId": "Zoe",
+    "source": "meraki-analytics",
+    "region": "Targon",
+    "positions": [
+      "Middle"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2017,
+    "releaseDate": "2017-11-21"
+  },
+  {
+    "championId": "Zyra",
+    "source": "meraki-analytics",
+    "region": "Ixtal",
+    "positions": [
+      "Support"
+    ],
+    "attackType": "Ranged",
+    "releaseYear": 2012,
+    "releaseDate": "2012-07-24"
+  }
+]

@@ -11,6 +11,82 @@ import type {
   QuizSessionState,
 } from '../types/quiz';
 import { defaultMinigameRegistry, type MinigameRegistry } from './minigameRegistry';
+import { makeRng, pickOne } from '../minigames/helpers';
+
+export interface GenerateBatchResult {
+  questions: QuizQuestion[];
+  exhausted: boolean;
+  rejectedDuplicates: number;
+}
+
+export function generateQuestionBatch(params: {
+  categories: readonly QuizCategoryId[];
+  count: number;
+  seed: string;
+  difficulty: DifficultyLevel;
+  inputMode: AnswerInputMode;
+  registry?: MinigameRegistry;
+}): GenerateBatchResult {
+  const registry = params.registry ?? defaultMinigameRegistry;
+  const rng = makeRng(`${params.seed}::batch`);
+  const playable = params.categories
+    .map((id) => registry.get(id))
+    .filter((def): def is NonNullable<typeof def> => Boolean(def && def.generateQuestion));
+
+  if (playable.length === 0) {
+    return { questions: [], exhausted: true, rejectedDuplicates: 0 };
+  }
+
+  const questions: QuizQuestion[] = [];
+  const seenKeys = new Set<string>();
+  let attempts = 0;
+  let rejectedDuplicates = 0;
+  const maxAttempts = params.count * 6 + 20;
+
+  while (questions.length < params.count && attempts < maxAttempts) {
+    const def = playable[attempts % playable.length]!;
+    const resolvedDiff: Exclude<DifficultyLevel, 'mixed'> =
+      params.difficulty === 'mixed'
+        ? pickOne(['easy', 'normal', 'hard'] as const, rng)
+        : params.difficulty;
+
+    const desiredMode: Exclude<AnswerInputMode, 'mixed'> =
+      params.inputMode === 'mixed'
+        ? pickOne(['open', 'multiple-choice'] as const, rng)
+        : params.inputMode;
+
+    const effectiveMode: Exclude<AnswerInputMode, 'mixed'> =
+      desiredMode === 'open' && !def.supportsOpenAnswer
+        ? 'multiple-choice'
+        : desiredMode === 'multiple-choice' && !def.supportsMultipleChoice
+          ? 'open'
+          : desiredMode;
+
+    const q = def.generateQuestion!({
+      seed: params.seed,
+      difficulty: resolvedDiff,
+      inputMode: effectiveMode,
+      questionIndex: attempts,
+    });
+
+    const dedupeKey = `${q.category}::${q.expectedAnswerId}::${q.prompt}`;
+    attempts += 1;
+
+    if (seenKeys.has(dedupeKey)) {
+      rejectedDuplicates += 1;
+      continue;
+    }
+
+    seenKeys.add(dedupeKey);
+    questions.push(q);
+  }
+
+  return {
+    questions,
+    exhausted: questions.length < params.count,
+    rejectedDuplicates,
+  };
+}
 
 export interface CreateSessionInput {
   sessionId: string;

@@ -91,6 +91,16 @@ export interface NormalizedItem {
   maps: Record<string, boolean>;
 }
 
+export interface ChampionClassicMetadata {
+  championId: string;
+  source: 'meraki-analytics';
+  region: string;
+  positions: string[];
+  attackType: 'Melee' | 'Ranged';
+  releaseYear: number;
+  releaseDate: string;
+}
+
 export interface DatasetManifest {
   schemaVersion: 1;
   source: 'riot-ddragon';
