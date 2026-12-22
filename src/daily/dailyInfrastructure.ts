@@ -1,6 +1,6 @@
 import { GAMEPLAY_CONFIG } from '../config/gameplay';
 import type { DatasetManifest } from '../types/dataset';
-import type { QuizCategoryId } from '../types/quiz';
+import type { QuizCategoryId, QuizQuestion } from '../types/quiz';
 import { defaultMinigameRegistry, type MinigameRegistry } from '../engine/minigameRegistry';
 
 export interface BerlinWallClock {
@@ -22,12 +22,15 @@ export interface DailyChallengeSlot {
 export interface DailyChallengeRecord {
   dailyDateKey: string;
   challengeVersion: string;
+  scoringVersion: string;
   patchVersion: string;
   generatorVersion: string;
   datasetHash: string;
   publishedAt: string;
+  resetAtUtc: string;
   frozen: true;
   slots: DailyChallengeSlot[];
+  questionsByCategory: Partial<Record<QuizCategoryId, QuizQuestion[]>>;
 }
 
 const berlinFormatter = new Intl.DateTimeFormat('en-GB', {
@@ -195,15 +198,55 @@ export function createDailyChallengeRecord(
     availability: def.availability,
   }));
 
+  const questionsByCategory: Partial<Record<QuizCategoryId, QuizQuestion[]>> = {};
+  for (const slot of slots) {
+    const def = registry.get(slot.category);
+    if (!def || def.availability !== 'ready' || !def.generateQuestion) {
+      continue;
+    }
+    const questions: QuizQuestion[] = [];
+    const seenIds = new Set<string>();
+    let attempt = 0;
+    while (questions.length < slot.questionCount && attempt < slot.questionCount * 6) {
+      const q = def.generateQuestion({
+        seed: slot.seed,
+        difficulty: 'normal',
+        inputMode: def.supportsOpenAnswer ? 'open' : 'multiple-choice',
+        questionIndex: attempt,
+      });
+      attempt += 1;
+      const key = `${q.expectedAnswerId}::${q.prompt}`;
+      if (!seenIds.has(key)) {
+        seenIds.add(key);
+        questions.push(q);
+      }
+    }
+    questionsByCategory[slot.category] = questions;
+  }
+
+  const [yStr, mStr, dStr] = dailyDateKey.split('-');
+  const nextCal = shiftCalendarDate(Number(yStr), Number(mStr), Number(dStr), 1);
+  const resetAtUtc = berlinWallClockToUtc(
+    nextCal.year,
+    nextCal.month,
+    nextCal.day,
+    GAMEPLAY_CONFIG.daily.resetHour,
+    GAMEPLAY_CONFIG.daily.resetMinute,
+    0,
+  ).toISOString();
+
   return {
     dailyDateKey,
     challengeVersion,
+    scoringVersion: '1.0.0',
     patchVersion: manifest.patchVersion,
     generatorVersion,
     datasetHash: manifest.datasetHash,
     publishedAt,
+    resetAtUtc,
     frozen: true,
     slots,
+    questionsByCategory,
   };
 }
 

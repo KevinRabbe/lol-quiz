@@ -1,0 +1,870 @@
+{
+  "dailyDateKey": "2026-12-22",
+  "challengeVersion": "16.24.1|1.0.0|b1872995",
+  "scoringVersion": "1.0.0",
+  "patchVersion": "16.24.1",
+  "generatorVersion": "1.0.0",
+  "datasetHash": "b18729959679aa111b2ca84a5ee96be4ca000614ded9771b77e0eef49d5320ee",
+  "publishedAt": "2026-12-22T16:01:10.425Z",
+  "resetAtUtc": "2026-12-23T02:00:00.000Z",
+  "frozen": true,
+  "slots": [
+    {
+      "category": "classic",
+      "questionCount": 1,
+      "seed": "2026-12-22::16.24.1|1.0.0|b1872995::classic",
+      "availability": "ready"
+    },
+    {
+      "category": "abilities",
+      "questionCount": 3,
+      "seed": "2026-12-22::16.24.1|1.0.0|b1872995::abilities",
+      "availability": "ready"
+    },
+    {
+      "category": "splash",
+      "questionCount": 3,
+      "seed": "2026-12-22::16.24.1|1.0.0|b1872995::splash",
+      "availability": "ready"
+    },
+    {
+      "category": "voice",
+      "questionCount": 3,
+      "seed": "2026-12-22::16.24.1|1.0.0|b1872995::voice",
+      "availability": "ready"
+    },
+    {
+      "category": "statistics",
+      "questionCount": 3,
+      "seed": "2026-12-22::16.24.1|1.0.0|b1872995::statistics",
+      "availability": "ready"
+    },
+    {
+      "category": "items",
+      "questionCount": 3,
+      "seed": "2026-12-22::16.24.1|1.0.0|b1872995::items",
+      "availability": "ready"
+    },
+    {
+      "category": "lore",
+      "questionCount": 3,
+      "seed": "2026-12-22::16.24.1|1.0.0|b1872995::lore",
+      "availability": "ready"
+    }
+  ],
+  "questionsByCategory": {
+    "classic": [
+      {
+        "id": "classic-v1-Briar-0",
+        "category": "classic",
+        "difficulty": "normal",
+        "prompt": "Guess the Mystery Champion",
+        "subtitle": "Compare attributes after each guess until you find the target.",
+        "inputMode": "open",
+        "hints": [
+          {
+            "level": 1,
+            "label": "Hint 1 · Region & Resource",
+            "content": "Region: Noxus · Resource: Fury"
+          },
+          {
+            "level": 2,
+            "label": "Hint 2 · Title & Passive",
+            "content": "Title: \"the Restrained Hunger\" · Passive: \"Crimson Curse\""
+          },
+          {
+            "level": 3,
+            "label": "Hint 3 · First Letter & Name Length",
+            "content": "Starts with \"B\" (5 characters)"
+          }
+        ],
+        "expectedAnswerId": "Briar",
+        "expectedAnswerLabel": "Briar",
+        "acceptedAliases": [
+          "Briar"
+        ],
+        "metadata": {
+          "generatorVersion": "classic-v1",
+          "targetChampionId": "Briar"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "id": "abilities-v1-icon-champ-Heimerdinger-W-0",
+        "category": "abilities",
+        "difficulty": "normal",
+        "prompt": "Which champion owns this ability icon?",
+        "mediaUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/HeimerdingerW.png",
+        "inputMode": "open",
+        "hints": [
+          {
+            "level": 1,
+            "label": "Hint 1 · Ability Slot",
+            "content": "This is a W ability."
+          },
+          {
+            "level": 2,
+            "label": "Hint 2 · Champion Class",
+            "content": "Champion roles: Mage, Support (Mana)"
+          },
+          {
+            "level": 3,
+            "label": "Hint 3 · First Letter",
+            "content": "Champion starts with \"H\" · Ability: \"Hextech Micro-Rockets\""
+          }
+        ],
+        "expectedAnswerId": "Heimerdinger",
+        "expectedAnswerLabel": "Heimerdinger",
+        "acceptedAliases": [
+          "Heimerdinger"
+        ],
+        "metadata": {
+          "generatorVersion": "abilities-v1",
+          "variant": "champion-from-icon",
+          "slot": "W",
+          "abilityName": "Hextech Micro-Rockets"
+        }
+      },
+      {
+        "id": "abilities-v1-desc-champ-Mel-E-1",
+        "category": "abilities",
+        "difficulty": "normal",
+        "prompt": "Which champion has this ability description?",
+        "subtitle": "[REDACTED] fires a radiant orb forward, rooting those at its center while the area around it slows enemies and deals damage over time.",
+        "inputMode": "open",
+        "hints": [
+          {
+            "level": 1,
+            "label": "Hint 1 · Ability Slot",
+            "content": "This is a E ability."
+          },
+          {
+            "level": 2,
+            "label": "Hint 2 · Champion Class",
+            "content": "Champion roles: Mage, Support (Mana)"
+          },
+          {
+            "level": 3,
+            "label": "Hint 3 · First Letter",
+            "content": "Champion starts with \"M\" · Ability: \"Solar Snare\""
+          }
+        ],
+        "expectedAnswerId": "Mel",
+        "expectedAnswerLabel": "Mel",
+        "acceptedAliases": [
+          "Mel"
+        ],
+        "metadata": {
+          "generatorVersion": "abilities-v1",
+          "variant": "champion-from-description",
+          "slot": "E",
+          "abilityName": "Solar Snare"
+        }
+      },
+      {
+        "id": "abilities-v1-name-champ-Karma-Q-2",
+        "category": "abilities",
+        "difficulty": "normal",
+        "prompt": "Which champion has the ability \"Inner Flame\"?",
+        "inputMode": "open",
+        "hints": [
+          {
+            "level": 1,
+            "label": "Hint 1 · Ability Slot",
+            "content": "This is a Q ability."
+          },
+          {
+            "level": 2,
+            "label": "Hint 2 · Champion Class",
+            "content": "Champion roles: Mage, Support (Mana)"
+          },
+          {
+            "level": 3,
+            "label": "Hint 3 · Champion Name Clue",
+            "content": "Starts with \"K\" (5 characters)"
+          }
+        ],
+        "expectedAnswerId": "Karma",
+        "expectedAnswerLabel": "Karma",
+        "acceptedAliases": [
+          "Karma"
+        ],
+        "metadata": {
+          "generatorVersion": "abilities-v1",
+          "variant": "champion-from-name",
+          "slot": "Q",
+          "abilityName": "Inner Flame"
+        }
+      }
+    ],
+    "splash": [
+      {
+        "id": "splash-v1-champ-Nasus-48-0",
+        "category": "splash",
+        "difficulty": "normal",
+        "prompt": "Which champion is featured in this splash artwork?",
+        "subtitle": "Reveal hints to zoom out and uncover more of the artwork.",
+        "mediaUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Nasus_48.jpg",
+        "inputMode": "open",
+        "hints": [
+          {
+            "level": 1,
+            "label": "Hint 1 · Zoom Out & Champion Role",
+            "content": "Zoom expanded · Roles: Fighter, Tank"
+          },
+          {
+            "level": 2,
+            "label": "Hint 2 · Full Artwork & Title",
+            "content": "Full artwork revealed · Champion title: \"the Curator of the Sands\""
+          },
+          {
+            "level": 3,
+            "label": "Hint 3 · First Letter",
+            "content": "Starts with \"N\" (5 characters)"
+          }
+        ],
+        "expectedAnswerId": "Nasus",
+        "expectedAnswerLabel": "Nasus",
+        "acceptedAliases": [
+          "Nasus"
+        ],
+        "metadata": {
+          "generatorVersion": "splash-v1",
+          "variant": "champion-from-splash",
+          "initialScale": 2.4,
+          "originX": 40,
+          "originY": 66
+        }
+      },
+      {
+        "id": "splash-v1-champ-Shaco-12-1",
+        "category": "splash",
+        "difficulty": "normal",
+        "prompt": "Which champion is featured in this splash artwork?",
+        "subtitle": "Reveal hints to zoom out and uncover more of the artwork.",
+        "mediaUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Shaco_12.jpg",
+        "inputMode": "open",
+        "hints": [
+          {
+            "level": 1,
+            "label": "Hint 1 · Zoom Out & Champion Role",
+            "content": "Zoom expanded · Roles: Assassin"
+          },
+          {
+            "level": 2,
+            "label": "Hint 2 · Full Artwork & Title",
+            "content": "Full artwork revealed · Champion title: \"the Demon Jester\""
+          },
+          {
+            "level": 3,
+            "label": "Hint 3 · First Letter",
+            "content": "Starts with \"S\" (5 characters)"
+          }
+        ],
+        "expectedAnswerId": "Shaco",
+        "expectedAnswerLabel": "Shaco",
+        "acceptedAliases": [
+          "Shaco"
+        ],
+        "metadata": {
+          "generatorVersion": "splash-v1",
+          "variant": "champion-from-splash",
+          "initialScale": 2.4,
+          "originX": 66,
+          "originY": 50
+        }
+      },
+      {
+        "id": "splash-v1-skin-MasterYi-37-2",
+        "category": "splash",
+        "difficulty": "normal",
+        "prompt": "Identify the Master Yi skin from this splash artwork",
+        "subtitle": "Reveal hints to zoom out.",
+        "mediaUrl": "https://ddragon.leagueoflegends.com/cdn/img/champion/splash/MasterYi_37.jpg",
+        "inputMode": "multiple-choice",
+        "options": [
+          {
+            "id": "PsyOps Master Yi (Sandstone)",
+            "label": "PsyOps Master Yi (Sandstone)",
+            "subtitle": "Master Yi"
+          },
+          {
+            "id": "Cosmic Invoker Illaoi (Ruby)",
+            "label": "Cosmic Invoker Illaoi (Ruby)",
+            "subtitle": "Illaoi"
+          },
+          {
+            "id": "Arcade Corki (Citrine)",
+            "label": "Arcade Corki (Citrine)",
+            "subtitle": "Corki"
+          },
+          {
+            "id": "Faerie Court Tristana (Sapphire)",
+            "label": "Faerie Court Tristana (Sapphire)",
+            "subtitle": "Tristana"
+          }
+        ],
+        "hints": [
+          {
+            "level": 1,
+            "label": "Hint 1 · Zoom Out",
+            "content": "Zoom expanded · Champion: Master Yi"
+          },
+          {
+            "level": 2,
+            "label": "Hint 2 · Full Artwork",
+            "content": "Full splash artwork revealed."
+          },
+          {
+            "level": 3,
+            "label": "Hint 3 · Skin Name Clue",
+            "content": "Skin name starts with \"P\""
+          }
+        ],
+        "expectedAnswerId": "PsyOps Master Yi (Sandstone)",
+        "expectedAnswerLabel": "PsyOps Master Yi (Sandstone)",
+        "metadata": {
+          "generatorVersion": "splash-v1",
+          "variant": "skin-from-splash",
+          "initialScale": 2.4,
+          "originX": 70,
+          "originY": 45
+        }
+      }
+    ],
+    "voice": [
+      {
+        "id": "voice-v1-choose-Kled-0",
+        "category": "voice",
+        "difficulty": "normal",
+        "prompt": "Which champion speaks this voice line?",
+        "subtitle": "Champion Select (Pick) voice recording · Source: CommunityDragon",
+        "mediaUrl": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-choose-vo/240.ogg",
+        "inputMode": "open",
+        "hints": [
+          {
+            "level": 1,
+            "label": "Hint 1 · Region & Role",
+            "content": "Region: Noxus · Roles: Fighter"
+          },
+          {
+            "level": 2,
+            "label": "Hint 2 · Champion Title",
+            "content": "Title: \"the Cantankerous Cavalier\""
+          },
+          {
+            "level": 3,
+            "label": "Hint 3 · First Letter & Length",
+            "content": "Starts with \"K\" (4 characters)"
+          }
+        ],
+        "expectedAnswerId": "Kled",
+        "expectedAnswerLabel": "Kled",
+        "acceptedAliases": [
+          "Kled"
+        ],
+        "metadata": {
+          "generatorVersion": "voice-v1",
+          "clipType": "choose",
+          "championKey": "240",
+          "sourceAttribution": "CommunityDragon (raw.communitydragon.org)"
+        }
+      },
+      {
+        "id": "voice-v1-ban-Milio-1",
+        "category": "voice",
+        "difficulty": "normal",
+        "prompt": "Which champion speaks this voice line?",
+        "subtitle": "Champion Select (Ban) voice recording · Source: CommunityDragon",
+        "mediaUrl": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-ban-vo/902.ogg",
+        "inputMode": "open",
+        "hints": [
+          {
+            "level": 1,
+            "label": "Hint 1 · Region & Role",
+            "content": "Region: Ixtal · Roles: Support, Mage"
+          },
+          {
+            "level": 2,
+            "label": "Hint 2 · Champion Title",
+            "content": "Title: \"The Gentle Flame\""
+          },
+          {
+            "level": 3,
+            "label": "Hint 3 · First Letter & Length",
+            "content": "Starts with \"M\" (5 characters)"
+          }
+        ],
+        "expectedAnswerId": "Milio",
+        "expectedAnswerLabel": "Milio",
+        "acceptedAliases": [
+          "Milio"
+        ],
+        "metadata": {
+          "generatorVersion": "voice-v1",
+          "clipType": "ban",
+          "championKey": "902",
+          "sourceAttribution": "CommunityDragon (raw.communitydragon.org)"
+        }
+      },
+      {
+        "id": "voice-v1-choose-Mel-2",
+        "category": "voice",
+        "difficulty": "normal",
+        "prompt": "Which champion speaks this voice line?",
+        "subtitle": "Champion Select (Pick) voice recording · Source: CommunityDragon",
+        "mediaUrl": "https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/champion-choose-vo/800.ogg",
+        "inputMode": "open",
+        "hints": [
+          {
+            "level": 1,
+            "label": "Hint 1 · Region & Role",
+            "content": "Region: Noxus · Roles: Mage, Support"
+          },
+          {
+            "level": 2,
+            "label": "Hint 2 · Champion Title",
+            "content": "Title: \"the Soul's Reflection\""
+          },
+          {
+            "level": 3,
+            "label": "Hint 3 · First Letter & Length",
+            "content": "Starts with \"M\" (3 characters)"
+          }
+        ],
+        "expectedAnswerId": "Mel",
+        "expectedAnswerLabel": "Mel",
+        "acceptedAliases": [
+          "Mel"
+        ],
+        "metadata": {
+          "generatorVersion": "voice-v1",
+          "clipType": "choose",
+          "championKey": "800",
+          "sourceAttribution": "CommunityDragon (raw.communitydragon.org)"
+        }
+      }
+    ],
+    "statistics": [
+      {
+        "id": "stats-v1-val-hp-Veigar-0",
+        "category": "statistics",
+        "difficulty": "normal",
+        "prompt": "What is Veigar's Level 1 Base Health?",
+        "subtitle": "the Tiny Master of Evil · Level 1 Base value (no runes or items).",
+        "mediaUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Veigar.png",
+        "inputMode": "multiple-choice",
+        "options": [
+          {
+            "id": "660",
+            "label": "660 HP"
+          },
+          {
+            "id": "641",
+            "label": "641 HP"
+          },
+          {
+            "id": "605",
+            "label": "605 HP"
+          },
+          {
+            "id": "580",
+            "label": "580 HP"
+          }
+        ],
+        "hints": [
+          {
+            "level": 1,
+            "label": "Hint 1 · Parity / Bounds",
+            "content": "Value is between 560 and 600 HP."
+          },
+          {
+            "level": 2,
+            "label": "Hint 2 · Champion Archetype",
+            "content": "Veigar is classified as: Mage"
+          },
+          {
+            "level": 3,
+            "label": "Hint 3 · Exact Tens Bracket",
+            "content": "Closest multiple of 10: 580 HP"
+          }
+        ],
+        "expectedAnswerId": "580",
+        "expectedAnswerLabel": "580 HP",
+        "acceptedAliases": [
+          "580"
+        ],
+        "metadata": {
+          "generatorVersion": "statistics-v1",
+          "variant": "individual-value",
+          "statKey": "hp",
+          "targetChampionId": "Veigar"
+        }
+      },
+      {
+        "id": "stats-v1-highest-four-attackrange-Urgot-1",
+        "category": "statistics",
+        "difficulty": "normal",
+        "prompt": "Which champion has the highest Level 1 Base Attack Range?",
+        "subtitle": "All four champions have distinct Level 1 Base Attack Range values.",
+        "inputMode": "multiple-choice",
+        "options": [
+          {
+            "id": "Poppy",
+            "label": "Poppy",
+            "imageUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Poppy.png",
+            "subtitle": "Tank, Fighter"
+          },
+          {
+            "id": "TahmKench",
+            "label": "Tahm Kench",
+            "imageUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/TahmKench.png",
+            "subtitle": "Tank, Support"
+          },
+          {
+            "id": "Sejuani",
+            "label": "Sejuani",
+            "imageUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Sejuani.png",
+            "subtitle": "Tank"
+          },
+          {
+            "id": "Urgot",
+            "label": "Urgot",
+            "imageUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Urgot.png",
+            "subtitle": "Fighter, Tank"
+          }
+        ],
+        "hints": [
+          {
+            "level": 1,
+            "label": "Hint 1 · Winning Value",
+            "content": "The target value is 350 Range."
+          },
+          {
+            "level": 2,
+            "label": "Hint 2 · Champion Class",
+            "content": "Target champion roles: Fighter, Tank"
+          },
+          {
+            "level": 3,
+            "label": "Hint 3 · First Letter",
+            "content": "Starts with \"U\""
+          }
+        ],
+        "expectedAnswerId": "Urgot",
+        "expectedAnswerLabel": "Urgot",
+        "metadata": {
+          "generatorVersion": "statistics-v1",
+          "variant": "highest-four",
+          "statKey": "attackrange"
+        }
+      },
+      {
+        "id": "stats-v1-lowest-four-attackrange-Blitzcrank-2",
+        "category": "statistics",
+        "difficulty": "normal",
+        "prompt": "Which champion has the lowest Level 1 Base Attack Range?",
+        "subtitle": "All four champions have distinct Level 1 Base Attack Range values.",
+        "inputMode": "multiple-choice",
+        "options": [
+          {
+            "id": "Elise",
+            "label": "Elise",
+            "imageUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Elise.png",
+            "subtitle": "Assassin, Mage"
+          },
+          {
+            "id": "TwistedFate",
+            "label": "Twisted Fate",
+            "imageUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/TwistedFate.png",
+            "subtitle": "Mage, Marksman"
+          },
+          {
+            "id": "Karthus",
+            "label": "Karthus",
+            "imageUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Karthus.png",
+            "subtitle": "Mage"
+          },
+          {
+            "id": "Blitzcrank",
+            "label": "Blitzcrank",
+            "imageUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Blitzcrank.png",
+            "subtitle": "Tank, Support"
+          }
+        ],
+        "hints": [
+          {
+            "level": 1,
+            "label": "Hint 1 · Winning Value",
+            "content": "The target value is 125 Range."
+          },
+          {
+            "level": 2,
+            "label": "Hint 2 · Champion Class",
+            "content": "Target champion roles: Tank, Support"
+          },
+          {
+            "level": 3,
+            "label": "Hint 3 · First Letter",
+            "content": "Starts with \"B\""
+          }
+        ],
+        "expectedAnswerId": "Blitzcrank",
+        "expectedAnswerLabel": "Blitzcrank",
+        "metadata": {
+          "generatorVersion": "statistics-v1",
+          "variant": "lowest-four",
+          "statKey": "attackrange"
+        }
+      }
+    ],
+    "items": [
+      {
+        "id": "items-v1-cmp-1103-3124-0",
+        "category": "items",
+        "difficulty": "normal",
+        "prompt": "Which Summoner's Rift item has the higher total gold cost?",
+        "inputMode": "multiple-choice",
+        "options": [
+          {
+            "id": "1103",
+            "label": "Mosstomper Seedling",
+            "imageUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1103.png",
+            "subtitle": "Jungle"
+          },
+          {
+            "id": "3124",
+            "label": "Guinsoo's Rageblade",
+            "imageUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3124.png",
+            "subtitle": "Damage, AttackSpeed"
+          }
+        ],
+        "hints": [
+          {
+            "level": 1,
+            "label": "Hint 1 · Cost Difference",
+            "content": "Price difference: 2550 gold"
+          },
+          {
+            "level": 2,
+            "label": "Hint 2 · Lower Cost",
+            "content": "The cheaper item costs 450 gold."
+          },
+          {
+            "level": 3,
+            "label": "Hint 3 · Winner First Letter",
+            "content": "Starts with \"G\""
+          }
+        ],
+        "expectedAnswerId": "3124",
+        "expectedAnswerLabel": "Guinsoo's Rageblade",
+        "metadata": {
+          "generatorVersion": "items-v1",
+          "variant": "item-compare-price"
+        }
+      },
+      {
+        "id": "items-v1-icon-6617-1",
+        "category": "items",
+        "difficulty": "normal",
+        "prompt": "Which Summoner's Rift item is this?",
+        "mediaUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6617.png",
+        "inputMode": "open",
+        "hints": [
+          {
+            "level": 1,
+            "label": "Hint 1 · Total Gold Cost",
+            "content": "Total cost: 2200 gold"
+          },
+          {
+            "level": 2,
+            "label": "Hint 2 · Item Tags",
+            "content": "Tags: Health, SpellDamage, ManaRegen, CooldownReduction, AbilityHaste"
+          },
+          {
+            "level": 3,
+            "label": "Hint 3 · First Letter",
+            "content": "Starts with \"M\""
+          }
+        ],
+        "expectedAnswerId": "6617",
+        "expectedAnswerLabel": "Moonstone Renewer",
+        "acceptedAliases": [
+          "Moonstone Renewer"
+        ],
+        "metadata": {
+          "generatorVersion": "items-v1",
+          "variant": "item-from-icon"
+        }
+      },
+      {
+        "id": "items-v1-cmp-1052-2517-2",
+        "category": "items",
+        "difficulty": "normal",
+        "prompt": "Which Summoner's Rift item has the higher total gold cost?",
+        "inputMode": "multiple-choice",
+        "options": [
+          {
+            "id": "1052",
+            "label": "Amplifying Tome",
+            "imageUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1052.png",
+            "subtitle": "SpellDamage"
+          },
+          {
+            "id": "2517",
+            "label": "Endless Hunger",
+            "imageUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2517.png",
+            "subtitle": "Damage, LifeSteal"
+          }
+        ],
+        "hints": [
+          {
+            "level": 1,
+            "label": "Hint 1 · Cost Difference",
+            "content": "Price difference: 2700 gold"
+          },
+          {
+            "level": 2,
+            "label": "Hint 2 · Lower Cost",
+            "content": "The cheaper item costs 400 gold."
+          },
+          {
+            "level": 3,
+            "label": "Hint 3 · Winner First Letter",
+            "content": "Starts with \"E\""
+          }
+        ],
+        "expectedAnswerId": "2517",
+        "expectedAnswerLabel": "Endless Hunger",
+        "metadata": {
+          "generatorVersion": "items-v1",
+          "variant": "item-compare-price"
+        }
+      }
+    ],
+    "lore": [
+      {
+        "id": "lore-v1-bio-Viktor-0",
+        "category": "lore",
+        "difficulty": "normal",
+        "prompt": "Which champion is described in this canonical biography excerpt?",
+        "subtitle": "The fully biomechanical evolution of his former self, [REDACTED] has embraced his Glorious Evolution and become something of a messiah to his followers. He sacrificed his own humanity under the logic that eliminating emotion would thereby eliminate suffering—a...",
+        "inputMode": "open",
+        "hints": [
+          {
+            "level": 1,
+            "label": "Hint 1 · Region & Role",
+            "content": "Region: Zaun · Roles: Mage"
+          },
+          {
+            "level": 2,
+            "label": "Hint 2 · Title",
+            "content": "Title: \"the Herald of the Arcane\""
+          },
+          {
+            "level": 3,
+            "label": "Hint 3 · First Letter",
+            "content": "Starts with \"V\" (6 characters)"
+          }
+        ],
+        "expectedAnswerId": "Viktor",
+        "expectedAnswerLabel": "Viktor",
+        "acceptedAliases": [
+          "Viktor"
+        ],
+        "metadata": {
+          "generatorVersion": "lore-v1",
+          "variant": "champion-bio",
+          "sourceAttribution": "Riot Data Dragon"
+        }
+      },
+      {
+        "id": "lore-v1-bio-Volibear-1",
+        "category": "lore",
+        "difficulty": "normal",
+        "prompt": "Which champion is described in this canonical biography excerpt?",
+        "subtitle": "To those who still revere him, the [REDACTED] is the storm made manifest. Destructive, wild, and stubbornly resolute, he existed before mortals walked the Freljord's tundra, and is fiercely protective of the lands that he and his demi-god kin created. Cultivat...",
+        "inputMode": "open",
+        "hints": [
+          {
+            "level": 1,
+            "label": "Hint 1 · Region & Role",
+            "content": "Region: Freljord · Roles: Fighter, Tank"
+          },
+          {
+            "level": 2,
+            "label": "Hint 2 · Title",
+            "content": "Title: \"the Relentless Storm\""
+          },
+          {
+            "level": 3,
+            "label": "Hint 3 · First Letter",
+            "content": "Starts with \"V\" (8 characters)"
+          }
+        ],
+        "expectedAnswerId": "Volibear",
+        "expectedAnswerLabel": "Volibear",
+        "acceptedAliases": [
+          "Volibear"
+        ],
+        "metadata": {
+          "generatorVersion": "lore-v1",
+          "variant": "champion-bio",
+          "sourceAttribution": "Riot Data Dragon"
+        }
+      },
+      {
+        "id": "lore-v1-region-Rakan-2",
+        "category": "lore",
+        "difficulty": "normal",
+        "prompt": "Which Runeterra region is Rakan primarily associated with?",
+        "subtitle": "The Charmer · Source: Meraki Analytics / Riot Universe",
+        "mediaUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Rakan.png",
+        "inputMode": "multiple-choice",
+        "options": [
+          {
+            "id": "Targon",
+            "label": "Targon"
+          },
+          {
+            "id": "Zaun",
+            "label": "Zaun"
+          },
+          {
+            "id": "Ionia",
+            "label": "Ionia"
+          },
+          {
+            "id": "Void",
+            "label": "Void"
+          }
+        ],
+        "hints": [
+          {
+            "level": 1,
+            "label": "Hint 1 · Biography Excerpt",
+            "content": "As mercurial as he is charming, [REDACTED] is an infamous vastayan troublemaker and the greatest battle-dancer in Lhotlan tribal history. To"
+          },
+          {
+            "level": 2,
+            "label": "Hint 2 · Roles",
+            "content": "Classes: Support"
+          },
+          {
+            "level": 3,
+            "label": "Hint 3 · First Letter of Region",
+            "content": "Region starts with \"I\""
+          }
+        ],
+        "expectedAnswerId": "Ionia",
+        "expectedAnswerLabel": "Ionia",
+        "metadata": {
+          "generatorVersion": "lore-v1",
+          "variant": "champion-region",
+          "sourceAttribution": "Meraki Analytics / Riot Universe"
+        }
+      }
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 import { GAMEPLAY_CONFIG } from '../config/gameplay';
 import type { DailyChallengeRecord } from '../daily/dailyInfrastructure';
+import type { DailyCategoryProgress } from '../daily/progression';
 import type {
   AnswerInputMode,
   DifficultyLevel,
@@ -18,6 +19,7 @@ export interface DailyStats {
   bestPerfectStreak: number;
   categoryStreaks: Partial<Record<QuizCategoryId, number>>;
   completedDateKeys: string[];
+  dailyProgressByDate: Record<string, Partial<Record<QuizCategoryId, DailyCategoryProgress>>>;
 }
 
 export interface FreePlayStats {
@@ -68,6 +70,7 @@ export function createDefaultPersistedState(): PersistedAppState {
       bestPerfectStreak: 0,
       categoryStreaks: {},
       completedDateKeys: [],
+      dailyProgressByDate: {},
     },
     freePlayStats: {
       sessionsCompleted: 0,
@@ -91,8 +94,8 @@ export function migratePersistedState(raw: unknown): PersistedAppState {
     return fallback;
   }
 
-  // Future schema migrations (v1 -> v2, etc.) plug in here cleanly.
-  if (candidate.schemaVersion === 1) {
+  // Migrate v1 -> v2 and load v2 cleanly
+  if (candidate.schemaVersion === 1 || candidate.schemaVersion === 2) {
     return {
       ...fallback,
       ...candidate,
@@ -108,6 +111,7 @@ export function migratePersistedState(raw: unknown): PersistedAppState {
       dailyStats: {
         ...fallback.dailyStats,
         ...candidate.dailyStats,
+        dailyProgressByDate: candidate.dailyStats?.dailyProgressByDate ?? {},
       },
       freePlayStats: {
         ...fallback.freePlayStats,
